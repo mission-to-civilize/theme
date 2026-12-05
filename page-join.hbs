@@ -1,0 +1,8 @@
+{{!< default}}
+{{!-- /join/ (the Ghost page with slug "join"). Minimal M0 stub; built out in M3. --}}
+{{#post}}
+<h1>{{title}}</h1>
+{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+{{#if @custom.github_proposals_url}}<a href="{{@custom.github_proposals_url}}">Propose a project →</a>{{/if}}
+{{content}}
+{{/post}}

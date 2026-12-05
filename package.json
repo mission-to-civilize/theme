@@ -3,6 +3,9 @@
   "description": "The Ghost theme for missiontocivilize.org",
   "version": "0.1.0",
   "license": "MIT",
+  "keywords": [
+    "ghost-theme"
+  ],
   "private": true,
   "author": {
     "name": "Mission to Civilize",
@@ -16,13 +19,76 @@
     "posts_per_page": 12,
     "card_assets": true,
     "image_sizes": {},
-    "custom": {}
+    "custom": {
+      "cta_label": {
+        "type": "text",
+        "default": "Get involved",
+        "description": "Main call-to-action button in the header. The arrow is added automatically."
+      },
+      "cta_url": {
+        "type": "text",
+        "default": "/join/",
+        "description": "Where the header call-to-action button goes."
+      },
+      "cta_style": {
+        "type": "select",
+        "options": [
+          "Signal",
+          "Outline"
+        ],
+        "default": "Signal",
+        "description": "Look of the header call-to-action button."
+      },
+      "discord_invite_url": {
+        "type": "text",
+        "default": "",
+        "description": "Discord invite link. Discord buttons and links are hidden while empty."
+      },
+      "github_org_url": {
+        "type": "text",
+        "default": "",
+        "description": "GitHub organization URL for the footer link. Hidden while empty."
+      },
+      "github_issues_url": {
+        "type": "text",
+        "default": "",
+        "description": "Link for \"Browse open issues\" / \"Browse on GitHub\". Hidden while empty."
+      },
+      "github_proposals_url": {
+        "type": "text",
+        "default": "",
+        "description": "Link for \"Propose a project\" (GitHub Discussions). Hidden while empty."
+      },
+      "governance_url": {
+        "type": "text",
+        "default": "",
+        "description": "Link to the governance doc. Hidden while empty."
+      },
+      "post_feed_style": {
+        "type": "select",
+        "options": [
+          "List",
+          "Cards"
+        ],
+        "default": "List",
+        "description": "How the briefings archive and tag/author pages show posts."
+      },
+      "status_text": {
+        "type": "text",
+        "default": "All mission sizes cleared",
+        "group": "homepage",
+        "description": "The live status line at the top of the homepage hero."
+      }
+    }
   },
   "scripts": {
-    "test": "gscan .",
+    "test": "gscan . --v6",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
     "ghost:restart": "docker compose -f compose.dev.yaml restart ghost",
     "ghost:logs": "docker compose -f compose.dev.yaml logs -f ghost"
+  },
+  "devDependencies": {
+    "gscan": "^6.7.0"
   }
 }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+    <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
+    <link rel="stylesheet" href="{{asset "css/site.css"}}">
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {{> "header"}}
+
+    <main id="main">
+        {{{body}}}
+    </main>
+
+    {{> "footer"}}
+
+    {{ghost_foot}}
+</body>
+</html>

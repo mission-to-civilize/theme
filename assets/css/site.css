@@ -1,0 +1,14 @@
+/*
+ * Mission to Civilize: site styles.
+ * Reads every value from tokens.css. Minimal M0 version; the real base
+ * styles and components arrive in M1.
+ */
+
+/* Editor image widths (styled properly with the other cards in M4). */
+.kg-width-wide {
+  width: min(100%, var(--container-max));
+}
+
+.kg-width-full {
+  width: 100%;
+}

@@ -1,0 +1,10 @@
+{{!-- Site header. Minimal M0 version; built out in M1. --}}
+<header class="site-header">
+    <a href="{{@site.url}}">{{@site.title}}</a>
+    <nav aria-label="Main">
+        {{navigation}}
+    </nav>
+    {{#if @custom.cta_url}}
+        <a href="{{@custom.cta_url}}" class="button {{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}">{{#if @custom.cta_label}}{{@custom.cta_label}}{{else}}Get involved{{/if}} →</a>
+    {{/if}}
+</header>

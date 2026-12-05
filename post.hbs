@@ -1,0 +1,9 @@
+{{!< default}}
+{{!-- A single post. Minimal M0 version; built out in M4. --}}
+{{#post}}
+<article class="{{post_class}}">
+    <h1>{{title}}</h1>
+    <time datetime="{{date format="YYYY-MM-DD"}}">{{date}}</time>
+    {{content}}
+</article>
+{{/post}}

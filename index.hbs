@@ -1,0 +1,12 @@
+{{!< default}}
+{{!-- Briefings archive (/briefings/). Minimal M0 version; built out in M4. --}}
+<h1>Briefings</h1>
+<div class="post-feed post-feed--{{#match @custom.post_feed_style "Cards"}}cards{{else}}list{{/match}}">
+    {{#foreach posts}}
+        <article>
+            <h2><a href="{{url}}">{{title}}</a></h2>
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date}}</time>
+        </article>
+    {{/foreach}}
+</div>
+{{pagination}}

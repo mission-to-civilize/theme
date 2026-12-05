@@ -1,0 +1,9 @@
+{{!-- Site footer. Minimal M0 version; built out in M1. --}}
+<footer class="site-footer">
+    <p>© {{date format="YYYY"}} {{@site.title}}</p>
+    <nav aria-label="Footer">
+        {{navigation type="secondary"}}
+        {{#if @custom.github_org_url}}<a href="{{@custom.github_org_url}}" rel="me">[GitHub]</a>{{/if}}
+        {{#if @custom.discord_invite_url}}<a href="{{@custom.discord_invite_url}}">[Discord]</a>{{/if}}
+    </nav>
+</footer>
