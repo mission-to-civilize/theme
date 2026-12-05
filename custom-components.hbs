@@ -1,0 +1,38 @@
+{{!< default}}
+{{!-- TEMPORARY M1 component sheet. Not committed. --}}
+<div class="container" style="padding-block: var(--space-6)">
+  <h1 class="display" style="font-size: var(--size-section); margin-bottom: var(--space-4)">Components</h1>
+  <p class="label">Mono label</p> <p class="label label--accent">01 — Accent label</p> <p class="label label--caption">Caption label</p> <p class="label label--micro">Micro label</p>
+  <p style="margin-top: var(--space-3)">{{> "status-label" text="All mission sizes cleared"}}</p>
+  <p>{{> "status-label" text="Pre-launch" state="pending"}}</p>
+  <p>{{> "status-label" text="Proposal" state="proposed"}}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-block:var(--space-4)">
+    {{> "button" label="Get involved" href="#" arrow=true}}
+    {{> "button" label="Find your mission" href="#" style="outline"}}
+    {{> "button" label="Outline (--input-border)" href="#" style="outline" class="x"}}
+    {{> "button" label="Get involved" href="#" style="cta" size="small" arrow=true}}
+    {{> "button" label="Hidden: empty url" href=""}}
+  </div>
+  <a href="#" class="button button--outline" style="border-color: var(--input-border)">Outline B: --input-border</a>
+  <div class="rule-top" style="margin-block: var(--space-5); padding-top: var(--space-5)">
+    {{> "section-heading" label="03 — The crew" title="Every mission needs more than one specialist."}}
+  </div>
+</div>
+<section class="band-inverse" style="padding-block: var(--space-6)">
+  <div class="container">
+    {{> "section-heading" label="02 — Launch sequence" title="From idea" line2="to impact." intro="Every mission, big or small, runs the same flight plan. Light enough for a weekend, sturdy enough for something people will rely on for years."}}
+    <div class="rule-heavy" style="margin-top: var(--space-4); padding-top: var(--space-4); display:flex; gap: var(--space-2); flex-wrap: wrap">
+      {{> "button" label="Signal in band" href="#" arrow=true}}
+      {{> "button" label="Outline A" href="#" style="outline"}}
+      <a href="#" class="button button--outline" style="border-color: var(--input-border)">Outline B</a>
+    </div>
+  </div>
+</section>
+<section class="band-signal" style="padding-block: var(--space-6)">
+  <div class="container">
+    {{> "section-heading" label="06 — Boarding" title="Suit up." line2="Ship something good."}}
+    <div class="rule-heavy" style="margin-top: var(--space-4); padding-top: var(--space-4); display:flex; gap: var(--space-2); flex-wrap: wrap">
+      {{> "button" label="Join the Discord" href="#" style="on-signal" arrow=true}}
+    </div>
+  </div>
+</section>
