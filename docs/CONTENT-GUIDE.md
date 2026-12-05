@@ -11,7 +11,7 @@ Briefings are Ghost posts. They appear at `/briefings/`, newest first, and go ou
 | Field | Where it shows |
 |---|---|
 | **Title** | The big heading on the post and in the list. Keep it short: it's set in wide capitals. |
-| **Excerpt** (post settings) | The line under the title, and the summary in the list. Without one, the list uses the first 30 words of the post. |
+| **Excerpt** (post settings) | The line under the title, the summary in the list, and the description search engines and link previews show. Without one, the list uses the first 30 words of the post, but search engines get no description: always write one. |
 | **Feature image** | Under the title, cropped to 16:9 (4:3 on phones), and on the card when the list uses the Cards style. Optional. |
 | **Feature image alt text** | What a screen reader says instead of the image. Describe what's in it. |
 | **Feature image caption** | Shown on the image. Use it for the photo credit (see [Images](#images)). |
@@ -86,6 +86,7 @@ From the brand book (`docs/handoff/design/brand-book.md`):
 
 ## Before you publish
 
+- The post or page has an excerpt (it's the search engine description).
 - Every image has alt text, and every outside photo has its credit.
 - Headings go 2, then 3, with no skipped levels.
 - Callout emoji is off; no other emoji in headings or labels.
