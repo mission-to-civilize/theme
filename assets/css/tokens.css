@@ -260,6 +260,8 @@
   --way-head-basis: 220px;  /* /join ways aboard: starting column widths */
   --way-body-basis: 340px;
   --way-actions-basis: 260px;
+  --faq-head-basis: 320px;  /* /join FAQ: starting column widths */
+  --faq-content-basis: 560px;
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }

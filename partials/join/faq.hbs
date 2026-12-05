@@ -1,0 +1,16 @@
+{{!--
+    /join "Good to know": the label and heading are fixed; the questions
+    and answers are the join page's content in Ghost (an H3 per question,
+    then its paragraphs). Hidden while the page has no content. Use inside
+    {{#post}}.
+--}}
+{{#if html}}
+<section class="section container faq" aria-labelledby="faq-title">
+    <div class="faq__head">
+        {{> "section-heading" label="Pre-flight check" title="Good to know." id="faq-title"}}
+    </div>
+    <div class="faq__content">
+        {{content}}
+    </div>
+</section>
+{{/if}}

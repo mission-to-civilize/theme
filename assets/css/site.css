@@ -1814,6 +1814,60 @@
       padding-top: var(--space-3);
     }
   }
+
+  /* --- /join Good to know (FAQ from the page content) ----------------
+     Each H3 starts a question under a hairline; its paragraphs follow.
+     From 60em: the heading on the left, the questions on the right. */
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .faq__content {
+    padding-bottom: var(--space-3-5);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .faq__content h3 {
+    padding-top: var(--space-3-5);
+    border-top: var(--hairline-width) solid var(--hairline);
+    font-size: var(--size-intro);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .faq__content h3:not(:first-child) {
+    margin-top: var(--space-3-5);
+  }
+
+  .faq__content p {
+    margin-top: var(--space-1);
+    font-size: var(--size-body);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .faq {
+      flex-direction: row;
+      gap: var(--space-6-5);
+    }
+
+    .faq__head {
+      flex: 1 1 var(--faq-head-basis);
+      min-width: 0;
+    }
+
+    .faq__content {
+      flex: 2 1 var(--faq-content-basis);
+      min-width: 0;
+    }
+
+    .faq__content h3 {
+      font-size: var(--size-lead);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
