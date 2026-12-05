@@ -1,0 +1,30 @@
+{{!--
+    One way aboard on /join (an <li> in .ways): mono label and h2, then a
+    paragraph and its "You get / It takes" readouts, then the block's
+    content (a form or buttons). Phones: stacked. From 60em: three
+    columns.
+
+    label  "01 / Email"
+    title  The h2.
+    text   Paragraph.
+    gets   "You get" readout.
+    takes  "It takes" readout.
+
+    {{#> "join/way" label="02 / Chat" title="Say hello" text="…" gets="…" takes="…"}}
+        {{> "button" …}}
+    {{/"join/way"}}
+--}}
+<li class="way">
+    <div class="way__head">
+        <p class="label label--accent way__label">{{label}}</p>
+        <h2 class="way__title">{{title}}</h2>
+    </div>
+    <div class="way__body">
+        <p class="way__text">{{text}}</p>
+        <dl class="facts">
+            {{> "readout" label="You get" value=gets}}
+            {{> "readout" label="It takes" value=takes}}
+        </dl>
+    </div>
+    <div class="way__actions">{{> @partial-block}}</div>
+</li>

@@ -708,8 +708,7 @@
   }
 
   .signup__status,
-  .signup__error,
-  .signup__note {
+  .signup__error {
     font-size: var(--size-small);
     line-height: var(--leading-snug);
   }
@@ -719,7 +718,10 @@
     font-weight: var(--weight-medium);
   }
 
-  .signup__note {
+  /* --- Note: small print under a form or button ----------------- */
+  .note {
+    font-size: var(--size-note);
+    line-height: var(--leading-snug);
     color: var(--text-secondary);
   }
 
@@ -1678,6 +1680,106 @@
     .page-hero__lead {
       margin-top: var(--space-4);
       font-size: var(--size-lead);
+    }
+  }
+
+  /* --- /join ways aboard ----------------------------------------------
+     Phones: each way stacked under a hairline. From 60em: heading,
+     description and actions side by side, growing 3 : 5 : 4 from their
+     starting widths (as join.html). */
+  .ways {
+    padding-bottom: var(--section-pad);
+  }
+
+  .way {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  /* The head is a size container so the title can shrink with it. */
+  .way__head {
+    container-type: inline-size;
+  }
+
+  .way__label {
+    margin-bottom: var(--space-2);
+  }
+
+  .way__title {
+    font-family: var(--font-display);
+    /* "CONTRIBUTING" is about 10.1em wide: 9.6cqi keeps the longest word
+       inside its column at every width. */
+    font-size: min(var(--size-row-title), 9.6cqi);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .way__text {
+    font-size: var(--size-body);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+
+  .way__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+  }
+
+  .way__actions:not(:has(*)) {
+    display: none;
+  }
+
+  /* "You get / It takes": two readouts side by side under a hairline. */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--space-3);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .facts > .readout {
+    padding: var(--space-2) var(--space-2) 0 0;
+  }
+
+  .facts > .readout + .readout {
+    padding: var(--space-2) 0 0 var(--space-2);
+    border-left: var(--hairline-width) solid var(--hairline);
+  }
+
+  .facts .readout__value {
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 60em) {
+    .way {
+      display: flex;
+      column-gap: var(--space-4-5);
+      padding-block: var(--space-4-5);
+    }
+
+    .way__head {
+      flex: 3 1 var(--way-head-basis);
+      min-width: 0;
+    }
+
+    .way__body {
+      flex: 5 1 var(--way-body-basis);
+      min-width: 0;
+    }
+
+    .way__actions {
+      flex: 4 1 var(--way-actions-basis);
+      min-width: 0;
+    }
+
+    .way__text {
+      font-size: var(--size-body-lg);
     }
   }
 }

@@ -190,7 +190,7 @@
   --size-intro: 17px;       /* section intro paragraphs */
   --size-body-lg: 18px;     /* manifesto and /join row paragraphs */
   --size-rule-title: 20px;  /* flight-rule headings (Inter) */
-  --size-row-title: 32px;   /* /join "ways aboard" headings */
+  --size-row-title: clamp(24px, 8vw, 32px); /* /join "ways aboard" headings (32px from a 400px screen) */
   --size-role-title: 20px;  /* crew role cards (phones); 24px from 48em */
   --icon-size: 24px;        /* card icons (phones); 28px from 60em */
   --size-logo: 12px;        /* site name beside the logo (phones) */
@@ -257,6 +257,9 @@
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */
   --width-page-lead: 640px; /* /join intro paragraph */
+  --way-head-basis: 220px;  /* /join ways aboard: starting column widths */
+  --way-body-basis: 340px;
+  --way-actions-basis: 260px;
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }
