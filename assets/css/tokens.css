@@ -14,26 +14,41 @@
  * Every role pair below is contrast-checked in both themes.
  */
 
-/* Fonts: self-hosted, SIL Open Font License. Add the .woff2 files to assets/fonts/
-   (see BRIEF.md, Milestone 1) and keep each family's OFL.txt beside them. */
+/* Fonts: self-hosted, SIL Open Font License (OFL-*.txt beside the files in
+   assets/fonts/). The web-font @font-face rules live in partials/fonts.hbs,
+   inlined in the page head, so their URLs carry the same {{asset}}
+   cache-busting version as the <link rel="preload"> tags. Otherwise the
+   preloaded file and the file CSS asks for differ, and each font downloads
+   twice. */
+
+/* Fallback faces: local fonts scaled to the web fonts' width and vertical
+   metrics, so text doesn't shift when the web fonts arrive (font-display:
+   swap). Values computed with fontTools from the files above against
+   macOS's Arial and Courier New; Windows ships the same metrics. */
 @font-face {
-  font-family: "Archivo";
-  src: url("../fonts/Archivo-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700 900;
+  size-adjust: 130.34%;
+  ascent-override: 67.36%;
+  descent-override: 16.11%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.1%;
+  ascent-override: 90.45%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2");
-  font-weight: 100 800;
-  font-display: swap;
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -85,9 +100,9 @@
   --inverse-hairline: var(--palette-grey-300);
 
   /* Type families */
-  --font-display: "Archivo", "Arial Black", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Archivo", "Archivo Fallback", "Arial Black", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
   /* Type scale (fluid display sizes as in the approved design) */
   --size-hero: clamp(48px, 7.4vw, 112px);

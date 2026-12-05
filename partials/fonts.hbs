@@ -1,0 +1,21 @@
+{{!--
+    Self-hosted brand fonts (SIL OFL; licenses in assets/fonts/).
+    Inlined so the @font-face URLs and the preloads share {{asset}}'s
+    cache-busting version and each file downloads once.
+    All three families appear in the first screen of every page (logo and
+    headings, nav and labels, body), so all three are preloaded.
+    Each file is cut to the Latin set plus arrows, and to the axis ranges
+    the brand uses (about 85 KB for all three):
+      Archivo         width fixed at 125%, weight 700-900
+      Inter           optical size fixed at 14, weight 400-600
+      JetBrains Mono  weight 400-500
+    Fallback faces with tuned metrics are in assets/css/tokens.css.
+--}}
+<link rel="preload" href="{{asset "fonts/Archivo-Variable.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{asset "fonts/JetBrainsMono-Variable.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{asset "fonts/Inter-Variable.woff2"}}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("{{asset "fonts/Archivo-Variable.woff2"}}") format("woff2");font-weight:700 900;font-stretch:125%;font-display:swap}
+@font-face{font-family:"Inter";src:url("{{asset "fonts/Inter-Variable.woff2"}}") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("{{asset "fonts/JetBrainsMono-Variable.woff2"}}") format("woff2");font-weight:400 500;font-display:swap}
+</style>
