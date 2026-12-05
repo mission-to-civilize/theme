@@ -3,6 +3,17 @@
 services:
   ghost:
     image: ghost:6-alpine
+    # Start as root only to give the node user the two folders Docker creates
+    # as root (the volume and the theme's mount point), then hand over to the
+    # stock entrypoint as node. Run as root, the stock entrypoint chowns
+    # everything under content/, including this repo, and exits when it
+    # reaches git's read-only object files.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - chown node:node /var/lib/ghost/content /var/lib/ghost/content/themes && exec gosu node docker-entrypoint.sh "$$@"
+      - --
+    command: ["node", "current/index.js"]
     ports:
       - "2368:2368"
     environment:
@@ -10,5 +21,12 @@ services:
       url: http://localhost:2368
       database__connection__filename: /var/lib/ghost/content/data/ghost.db
     volumes:
-      - ./.ghost:/var/lib/ghost/content                          # local Ghost data (git-ignored)
+      - ghost-content:/var/lib/ghost/content                     # local Ghost data (a Docker volume, outside the repo)
       - ./:/var/lib/ghost/content/themes/mission-to-civilize     # this repo, live
+
+# Ghost data lives in a named volume, not in the repo: Ghost validates the
+# whole theme folder, and its own data (symlinked default themes) fails that
+# check. `npm run ghost:down` keeps the data; `docker compose -f
+# compose.dev.yaml down -v` wipes it.
+volumes:
+  ghost-content:
