@@ -2230,6 +2230,129 @@
     line-height: var(--leading-body);
     color: var(--text-secondary);
   }
+
+  /* --- Editor content (.gh-content): text ------------------------------
+     Flow spacing between blocks, bigger before headings. Links are
+     underlined so they never rely on colour alone. */
+  .gh-content {
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .gh-content > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .gh-content > :is(h2, h3, h4) {
+    margin-top: var(--space-5);
+    color: var(--text);
+  }
+
+  .gh-content > :is(h2, h3, h4) + * {
+    margin-top: var(--space-2);
+  }
+
+  .gh-content > h2 {
+    font-family: var(--font-display);
+    font-size: var(--size-card-title);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-card);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .gh-content > h3 {
+    font-size: var(--size-rule-title);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .gh-content > h4 {
+    font-size: var(--size-intro);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .gh-content :is(strong, b) {
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .gh-content a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-text);
+    text-decoration-thickness: var(--hairline-width);
+    text-underline-offset: 0.25em;
+  }
+
+  .gh-content a:hover {
+    color: var(--accent-text);
+  }
+
+  .gh-content :is(ul, ol) {
+    padding-left: 1.25em;
+  }
+
+  .gh-content li + li {
+    margin-top: var(--space-1);
+  }
+
+  .gh-content li::marker {
+    color: var(--accent-text);
+  }
+
+  .gh-content ul > li::marker {
+    content: "— ";
+  }
+
+  .gh-content ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  /* Inline code: mono on a hairline chip. */
+  .gh-content :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border: var(--hairline-width) solid var(--hairline);
+    color: var(--text);
+  }
+
+  /* Quote: a heavy accent rule and larger text. The editor's second quote
+     style (.kg-blockquote-alt) is a display-type statement. */
+  .gh-content > blockquote:not(.kg-blockquote-alt) {
+    padding-left: var(--space-3);
+    border-left: var(--rule-heavy) solid var(--accent-text);
+    font-size: var(--size-rule-title);
+    line-height: var(--leading-lead);
+    color: var(--text);
+  }
+
+  .gh-content > .kg-blockquote-alt {
+    margin-block: var(--space-5);
+    font-family: var(--font-display);
+    font-size: var(--size-statement);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-statement);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    color: var(--text);
+  }
+
+  /* Divider: a hairline, with room around it. */
+  .gh-content > hr {
+    margin-block: var(--space-5);
+    border: 0;
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  @media (min-width: 48em) {
+    .gh-content > h2 {
+      font-size: var(--size-card-title);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
