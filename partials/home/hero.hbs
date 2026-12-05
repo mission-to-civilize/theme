@@ -23,11 +23,7 @@
 --}}
 <section class="hero scheme-dark" aria-labelledby="hero-title">
     <div class="container hero__inner">
-        <div class="hero__telemetry">
-            <span>MTC // Ground control</span>
-            {{> "status-label" text=@custom.status_text default="All mission sizes cleared"}}
-            <span class="hero__destination">Destination: The internet</span>
-        </div>
+        {{> "telemetry-line" start="MTC // Ground control" status=@custom.status_text status_default="All mission sizes cleared" end="Destination: The internet" extra_class="hero__telemetry"}}
 
         <div class="hero__body">
             <div class="hero__text">

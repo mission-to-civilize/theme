@@ -741,6 +741,35 @@
     }
   }
 
+  /* --- Telemetry line (top of a page hero) ------------------------- */
+  .telemetry-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-1-5);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .telemetry-line__end {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 60em) {
+    .telemetry-line {
+      font-size: var(--size-caption);
+    }
+
+    .telemetry-line__end {
+      display: inline;
+    }
+  }
+
   /* --- Section heading --------------------------------------------- */
   .section-heading {
     display: flex;
@@ -821,20 +850,9 @@
   }
 
   .hero__telemetry {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-1-5);
     padding-bottom: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--size-micro);
-    line-height: var(--leading-snug);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-mono);
-    color: var(--text-label);
   }
 
-  .hero__destination,
   .hero__body {
     display: flex;
     flex-direction: column;
@@ -911,11 +929,6 @@
 
     .hero__telemetry {
       padding-bottom: var(--space-4);
-      font-size: var(--size-caption);
-    }
-
-    .hero__destination {
-      display: inline;
     }
 
     .hero__body {

@@ -1,0 +1,18 @@
+{{!--
+    The mono "telemetry" line at the top of a page hero: a call sign, a
+    status label and one more readout. Stacked on phones, spread across
+    the row from 60em. Used by the homepage hero and /join.
+
+    start           Left readout ("MTC // Ground control").
+    status          Status text (may come from a setting).
+    status_default  Text to use when status is empty.
+    end             Right readout ("Destination: The internet").
+    extra_class     An extra class for spacing in its context.
+
+    {{> "telemetry-line" start="MTC // Boarding" status="Open to everyone" end="Cost to board: Free"}}
+--}}
+<div class="telemetry-line{{#if extra_class}} {{extra_class}}{{/if}}">
+    <span>{{start}}</span>
+    {{> "status-label" text=status default=status_default}}
+    <span class="telemetry-line__end">{{end}}</span>
+</div>
