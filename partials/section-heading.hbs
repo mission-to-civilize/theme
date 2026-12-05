@@ -1,0 +1,22 @@
+{{!--
+    Section heading: mono label above a display h2, with an optional intro
+    paragraph beside it from 60em (below it on phones).
+
+    label  Mono label, e.g. "02 — Launch sequence".
+    title  The h2.
+    line2  Optional second line of the h2, after a forced line break
+           ("From idea" / "to impact.").
+    id     Optional id for the h2 (for aria-labelledby on the section).
+    intro  Optional paragraph.
+
+    {{> "section-heading" label="02 — Launch sequence" title="From idea" line2="to impact." id="sequence-title" intro="…"}}
+--}}
+<div class="section-heading{{#if intro}} section-heading--split{{/if}}">
+    <div class="section-heading__main">
+        <p class="label label--accent section-heading__label">{{label}}</p>
+        <h2 class="section-heading__title"{{#if id}} id="{{id}}"{{/if}}>{{title}}{{#if line2}}<br>{{line2}}{{/if}}</h2>
+    </div>
+    {{#if intro}}
+        <p class="section-heading__intro">{{intro}}</p>
+    {{/if}}
+</div>

@@ -213,6 +213,7 @@
   --target-min: 44px;       /* minimum touch target (WCAG 2.5.5 / brief) */
   --logo-mark: 28px;        /* logo mark size (phones); 34px from 60em */
   --measure: 68ch;          /* reading column for posts and pages */
+  --width-intro: 420px;     /* section intro paragraphs beside a heading */
 }
 
 @media (min-width: 48em) {

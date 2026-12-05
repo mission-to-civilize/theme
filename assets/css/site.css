@@ -158,6 +158,196 @@
   .skip-link:focus-visible {
     transform: none;
   }
+
+  /* --- The contrasting band (one per page) -------------------------
+     Remaps the roles to the --inverse-* set, so everything inside it
+     (labels, headings, rules, buttons) needs no band-specific rules. */
+  .band-inverse {
+    --bg: var(--inverse-bg);
+    --text: var(--inverse-text);
+    --text-secondary: var(--inverse-text-secondary);
+    --text-label: var(--inverse-text-secondary);
+    --accent-text: var(--inverse-accent-text);
+    --hairline: var(--inverse-hairline);
+    --focus: var(--inverse-accent-text);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* --- The signal band (full-bleed orange) -------------------------
+     Text on --accent-fill uses the on-accent roles; buttons inside it
+     become dark (see .button--on-signal). */
+  .band-signal {
+    --text: var(--on-accent);
+    --text-secondary: var(--on-accent);
+    --text-label: var(--on-accent);
+    --accent-text: var(--on-accent);
+    --hairline: var(--on-accent);
+    --input-border: var(--on-accent);
+    --focus: var(--on-accent);
+    background: var(--accent-fill);
+    color: var(--text);
+  }
+
+  /* --- Mono labels ------------------------------------------------- */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .label--accent {
+    color: var(--accent-text);
+  }
+
+  .label--caption {
+    font-size: var(--size-caption);
+  }
+
+  .label--micro {
+    font-size: var(--size-micro);
+  }
+
+  /* --- Hairline rules ---------------------------------------------- */
+  .rule-top {
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .rule-bottom {
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .rule-heavy {
+    border-top: var(--rule-heavy) solid var(--text);
+  }
+
+  /* --- Status label ------------------------------------------------ */
+  .status {
+    color: var(--text-label);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .status__value {
+    color: var(--accent-text);
+  }
+
+  /* The dot is drawn, not a glyph: the brand's ◐ and ○ aren't in the
+     subset fonts. Filled, half or hollow, so the state isn't shown by
+     colour alone. */
+  .status__dot {
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-inline-end: 0.5em;
+    border: var(--hairline-width) solid currentColor;
+    border-radius: var(--radius-dot);
+    vertical-align: -0.05em;
+  }
+
+  .status__dot--active {
+    background: currentColor;
+  }
+
+  .status__dot--pending {
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+
+  /* --- Buttons ----------------------------------------------------- */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-3-5);
+    border: var(--hairline-width) solid transparent;
+    font-family: var(--font-mono);
+    font-size: var(--size-button);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline-width);
+  }
+
+  .button--signal,
+  .button--signal:hover {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+
+  /* Border colour is an open judgment call (BRIEF.md 3c): --outline until
+     the owner decides; the alternative is --input-border. One token swap. */
+  .button--outline,
+  .button--outline:hover {
+    border-color: var(--outline);
+    color: var(--text);
+  }
+
+  .button--on-signal,
+  .button--on-signal:hover {
+    background: var(--on-accent-button-bg);
+    color: var(--on-accent-button-text);
+  }
+
+  .button--small {
+    padding: var(--space-1) var(--space-2-5);
+    font-size: var(--size-label);
+  }
+
+  .button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* --- Section heading --------------------------------------------- */
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+  }
+
+  .section-heading__label {
+    margin-bottom: var(--space-2-5);
+  }
+
+  .section-heading__title {
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: var(--leading-heading);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .section-heading__intro {
+    max-width: var(--width-intro);
+    font-size: var(--size-intro);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .section-heading--split {
+      flex-flow: row wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-3);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
