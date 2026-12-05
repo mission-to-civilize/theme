@@ -115,7 +115,7 @@ Every pull request and push to `main` runs gscan (`.github/workflows/check.yml`)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The rules the theme is built to (structure, tokens, accessibility, performance, copy) are in [CLAUDE.md](CLAUDE.md), and the original plan is in [docs/handoff/BRIEF.md](docs/handoff/BRIEF.md). The approved designs and brand book are in `docs/handoff/design/`.
+See [CONTRIBUTING.md](CONTRIBUTING.md): how we work, and the rules the theme is built to (code, content, design, copy, accessibility, performance). The original plan is in [docs/handoff/BRIEF.md](docs/handoff/BRIEF.md). The approved designs and brand book are in `docs/handoff/design/`.
 
 ## Decisions on record
 
