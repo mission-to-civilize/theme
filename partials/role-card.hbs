@@ -1,0 +1,21 @@
+{{!--
+    Crew role card (an <li> in .role-grid): mono role code and an icon,
+    then a display heading and a sentence. The block content is the icon.
+
+    role    Role code after "Role / ", e.g. "DEV". (Not "code": gscan reads
+            that as the old error.code.)
+    title   Heading.
+    text    Sentence.
+    accent  true colours the code and icon with --accent-text (the
+            "Anyone else" card).
+
+    {{#> "role-card" role="DEV" title="Developers" text="…"}}{{> "icons/code"}}{{/"role-card"}}
+--}}
+<li class="role-card{{#if accent}} role-card--accent{{/if}}">
+    <div class="role-card__head">
+        <p class="role-card__code">Role / {{role}}</p>
+        {{> @partial-block}}
+    </div>
+    <h3 class="role-card__title">{{title}}</h3>
+    <p class="role-card__text">{{text}}</p>
+</li>

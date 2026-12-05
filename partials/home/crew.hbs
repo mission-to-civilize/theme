@@ -1,0 +1,11 @@
+{{!-- 03 The crew: four role cards joined by 1px hairline gaps. Copy from
+      home.html. Lowercase "crew" here means everyone involved. --}}
+<section class="section section--lead container crew" id="crew" aria-labelledby="crew-title">
+    {{> "section-heading" label="03 — The crew" title="Every mission needs more than one specialist." id="crew-title"}}
+    <ul class="role-grid" role="list">
+        {{#> "role-card" role="DEV" title="Developers" text="Engineers of every stack who want their commits to count for something."}}{{> "icons/code"}}{{/"role-card"}}
+        {{#> "role-card" role="DES" title="Designers" text="Product, UX, visual and brand designers who make good ideas usable."}}{{> "icons/crosshair"}}{{/"role-card"}}
+        {{#> "role-card" role="PM" title="Product managers" text="The navigators who keep a team pointed at the problem, not the backlog."}}{{> "icons/trajectory"}}{{/"role-card"}}
+        {{#> "role-card" role="ANY" title="Anyone else" text="Writers, researchers, organizers, teachers, people who know their neighborhood. If you care and you'll show up, there's a seat." accent=true}}{{> "icons/plus"}}{{/"role-card"}}
+    </ul>
+</section>

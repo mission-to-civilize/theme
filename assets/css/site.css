@@ -954,7 +954,7 @@
     font-size: var(--size-card-title);
     font-stretch: 125%;
     font-weight: var(--weight-heading);
-    line-height: var(--leading-snug);
+    line-height: var(--leading-card);
     text-transform: uppercase;
     letter-spacing: var(--tracking-display);
   }
@@ -1001,6 +1001,109 @@
 
   @media (min-width: 75em) {
     .steps:has(> .step:nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* --- 03 The crew ----------------------------------------------------- */
+  .crew .section-heading__title {
+    max-width: var(--width-heading);
+  }
+
+  /* Cards joined by 1px gaps: the grid's background shows through as the
+     hairlines between them. One column on phones, 2 x 2 from 48em, one
+     row from 75em. */
+  .role-grid {
+    display: grid;
+    gap: var(--hairline-width);
+    margin-top: var(--space-4);
+    background: var(--hairline);
+    border: var(--hairline-width) solid var(--hairline);
+  }
+
+  .role-card {
+    padding: var(--space-3);
+    background: var(--bg);
+  }
+
+  .role-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--text);
+  }
+
+  .role-card__head .icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .role-card__code {
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .role-card--accent .role-card__head,
+  .role-card--accent .role-card__code {
+    color: var(--accent-text);
+  }
+
+  .role-card__title {
+    margin: var(--space-3-5) 0 var(--space-1);
+    font-family: var(--font-display);
+    font-size: var(--size-role-title);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-card);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .role-card__text {
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 48em) {
+    .role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60em) {
+    .role-grid {
+      margin-top: var(--space-6);
+    }
+
+    .role-card {
+      padding: var(--space-4) var(--space-4) var(--space-5);
+    }
+
+    .role-card__head {
+      align-items: flex-start;
+    }
+
+    .role-card__code {
+      font-size: var(--size-caption);
+    }
+
+    .role-card__title {
+      margin: var(--space-6-5) 0 var(--space-1-5);
+    }
+
+    .role-card__text {
+      font-size: var(--size-body);
+      line-height: var(--leading-body);
+    }
+  }
+
+  @media (min-width: 75em) {
+    .role-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
