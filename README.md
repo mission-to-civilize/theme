@@ -148,6 +148,7 @@ Choices the site owner made where the guidelines left room. The code comments at
 **Accepted Lighthouse gaps** (mobile; everything else scores 100)
 - SEO 92 on archives, tags without a description and authors without a bio: Ghost writes no meta description for them.
 - Performance 97 on `/briefings/` while Ghost's sample post "Coming soon" exists: its image loads from `static.ghost.org`. Deleting the post fixes it.
+- SEO 58 on the private page while the site is locked: Ghost blocks search engines from the whole site (`robots.txt` is `Disallow: /`), and the page has no meta description. Blocking search engines is the point of a locked site.
 - Ghost itself loads Portal and search scripts from `cdn.jsdelivr.net`. That's server configuration, not the theme.
 
 ## License

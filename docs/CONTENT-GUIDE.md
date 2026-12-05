@@ -79,6 +79,7 @@ From the brand book (`docs/handoff/design/brand-book.md`):
 - **Write like a flight controller who is also a friend:** short, confident, plain. Mission-control words belong in labels and headings; body text stays human, with no jargon a non-engineer wouldn't follow.
 - **crew vs. Crew.** Lowercase *crew* means everyone involved. Capitalized **Crew** means only the voting members listed in `CREW.md`. Capitals in headings and labels hide the difference, so when you mean the voting members, say so in ordinary text ("join the Crew, our voting members").
 - **Never call the people here a "community".** Say *crew*.
+- **The newsletter is called The Briefing,** capitalized when you name it in ordinary text ("Get The Briefing in your inbox"). The posts themselves are briefings, lowercase.
 - **Vocabulary:** members → crew; projects → missions; sign-up → boarding; principles → flight rules.
 - **Buttons are verbs**, with an arrow when they take you somewhere: "Join the crew →".
 - **Placeholders** in square brackets, like `[Mission name]`, mean the real text isn't decided yet. Replace them before publishing.
