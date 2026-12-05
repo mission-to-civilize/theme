@@ -2564,6 +2564,7 @@
   .gh-content .kg-bookmark-icon {
     width: var(--icon-size);
     height: var(--icon-size);
+    object-fit: cover;
   }
 
   .gh-content .kg-bookmark-author + .kg-bookmark-publisher::before {
