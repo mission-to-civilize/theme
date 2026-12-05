@@ -12,12 +12,14 @@ The build plan, decisions and acceptance criteria are in `docs/handoff/BRIEF.md`
 | `npm run ghost:up` | Starts local Ghost in Docker at http://localhost:2368 with this repo mounted as the theme |
 | `npm run ghost:restart` | Restart Ghost. Needed after adding a new template file or changing `package.json` |
 | `npm run ghost:logs` | Ghost's logs. Check here first when something doesn't render |
-| `npm run ghost:down` | Stops local Ghost (data stays in `.ghost/`) |
+| `npm run ghost:down` | Stops local Ghost. Its data stays in the `ghost-content` Docker volume; `docker compose -f compose.dev.yaml down -v` wipes it |
 | `npm test` | Runs gscan on the theme. Must report no errors before any commit |
 | `npx lighthouse <url> --view` | Lighthouse report for a page (mobile by default). Check it at the end of every section |
 | `npx @axe-core/cli <url>` | Automated accessibility scan. Must be clean at the end of every section |
 
-First run: open http://localhost:2368/ghost, create a local admin account, then Settings → Design → Change theme → activate `mission-to-civilize`. Upload `routes.yaml` in Settings → Labs, set up Settings → Navigation, and create a page with the slug `join` (details in BRIEF.md sections 3 and 3a).
+First run: open http://localhost:2368/ghost, create a local admin account, then Settings → Design → Change theme → activate `mission-to-civilize`. Upload `routes.yaml` in Settings → Labs, set up Settings → Navigation, and create pages with the slugs `home` and `join` (details in BRIEF.md sections 3 and 3a).
+
+Local Ghost notes (`compose.dev.yaml`): Ghost's data lives in a named Docker volume, never inside the repo, because Ghost validates the whole theme folder and its own data would fail that check. A small entrypoint wrapper stops Ghost's startup `chown` from walking into this repo. Staff login codes by email are turned off locally because local Ghost can't send mail.
 
 ## Hard rules
 
@@ -37,7 +39,7 @@ First run: open http://localhost:2368/ghost, create a local admin account, then 
   Every setting has a sensible default, and an empty value never breaks the page. Document settings (with a count of how many are used) and editor conventions in the README and `docs/CONTENT-GUIDE.md`.
 - **Reference assets with `{{asset}}`** (`{{asset "css/site.css"}}`) so Ghost adds cache-busting.
 - **No third-party requests from the theme.** Fonts are self-hosted in `assets/fonts/`. No Google Fonts, CDNs, analytics or embeds. If Ghost itself injects third-party requests through `{{ghost_head}}` (for example Portal or search scripts from a CDN), don't hack around them in the theme: list them in the milestone summary, since fixing them is server configuration.
-- **Never commit `.ghost/`** (local Ghost data) or any secret.
+- **Never commit local Ghost data or any secret.** Ghost's data is in a Docker volume, outside the repo; `.ghost/` stays git-ignored in case an old setup left one behind.
 - **Don't edit `docs/handoff/design/`.** Those are the approved design references. Match them; don't change them.
 
 ## Design rules
