@@ -16,6 +16,37 @@
   <div class="rule-top" style="margin-block: var(--space-5); padding-top: var(--space-5)">
     {{> "section-heading" label="03 — The crew" title="Every mission needs more than one specialist."}}
   </div>
+  <p class="label" style="margin-bottom: var(--space-2)">Telemetry cells</p>
+  <dl class="telemetry__grid" style="margin-bottom: var(--space-5)">
+    {{> "telemetry-cell" label="Payload" value="Software that does real good"}}
+    {{> "telemetry-cell" label="Fare" value="Free, always"}}
+  </dl>
+  <p class="label" style="margin-bottom: var(--space-2)">Steps</p>
+  <ol class="steps" role="list" style="margin-bottom: var(--space-5)">
+    {{#> "step" label="T−03" title="Assemble"}}Join, say hello and find people whose skills complete yours.{{/"step"}}
+    {{#> "step" label="T−02" title="Define"}}Pick a problem worth solving and size it honestly.{{/"step"}}
+  </ol>
+  <p class="label" style="margin-bottom: var(--space-2)">Role cards</p>
+  <ul class="role-grid" role="list" style="margin-bottom: var(--space-5)">
+    {{#> "role-card" role="DEV" title="Developers" text="Engineers of every stack."}}{{> "icons/code"}}{{/"role-card"}}
+    {{#> "role-card" role="ANY" title="Anyone else" text="If you care and you'll show up, there's a seat." accent=true}}{{> "icons/plus"}}{{/"role-card"}}
+  </ul>
+  <p class="label" style="margin-bottom: var(--space-2)">Scale cards</p>
+  <ul class="scale-grid" role="list" style="margin-bottom: var(--space-5)">
+    {{> "scale-card" position="start" title="Sprint" text="A weekend or a few weeks." example="For example, a one-page tool."}}
+    {{> "scale-card" position="middle" title="Orbit" text="A few months." example="For example, a small app."}}
+    {{> "scale-card" position="end" title="Deep space" text="Years." example="For example, a platform."}}
+  </ul>
+  <p class="label" style="margin-bottom: var(--space-2)">Rules</p>
+  <ol class="rules" role="list" style="margin-bottom: var(--space-5)">
+    {{> "rule" number="R.01" title="Build for people, not vanity metrics." text="Success is measured by whose life got better."}}
+  </ol>
+  <p class="label" style="margin-bottom: var(--space-2)">Text link</p>
+  <p style="margin-bottom: var(--space-5)"><a class="text-link" href="#">How governance works</a></p>
+  <p class="label" style="margin-bottom: var(--space-2)">Signup form: stacked, with note (as on /join)</p>
+  <div style="max-width: 420px">
+    {{> "signup-form" id="sheet-email" note=true}}
+  </div>
 </div>
 <section class="band-inverse" style="padding-block: var(--space-6)">
   <div class="container">
@@ -28,9 +59,18 @@
 </section>
 <section class="band-signal" style="padding-block: var(--space-6)">
   <div class="container">
-    {{> "section-heading" label="06 — Boarding" title="Suit up." line2="Ship something good."}}
-    <div class="rule-heavy" style="margin-top: var(--space-4); padding-top: var(--space-4); display:flex; gap: var(--space-2); flex-wrap: wrap">
-      {{> "button" label="Join the Discord" href="#" style="on-signal" arrow=true}}
-    </div>
+    {{> "section-heading" label="06 — Boarding" title="Suit up." line2="Ship something good." size="boarding" intro="Three ways aboard, all free."}}
+    <ul class="options" role="list">
+      {{#> "boarding-option" label="01 / Email" title="Get the briefing" text="Inline signup form, on-signal button. (Second form on this sheet only: real pages have one.)"}}
+        {{> "signup-form" id="sheet-email-band" layout="inline" button="on-signal"}}
+      {{/"boarding-option"}}
+      {{#> "boarding-option" label="02 / Chat" title="Say hello" text="On-signal button."}}
+        {{> "button" label="Join the Discord" href="#" style="on-signal" arrow=true}}
+      {{/"boarding-option"}}
+      {{#> "boarding-option" label="03 / Code & design" title="Start contributing" text="Button and text link."}}
+        {{> "button" label="Browse on GitHub" href="#" style="on-signal" arrow=true}}
+        <a class="text-link" href="#">How governance works</a>
+      {{/"boarding-option"}}
+    </ul>
   </div>
 </section>
