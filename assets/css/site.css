@@ -486,7 +486,8 @@
   /* --- The signal band (full-bleed orange) -------------------------
      Text on --accent-fill uses the on-accent roles; buttons inside it
      become dark (see .button--on-signal). */
-  .band-signal {
+  .band-signal,
+  .gh-content .kg-header-card.kg-style-accent {
     --text: var(--on-accent);
     --text-secondary: var(--on-accent);
     --text-label: var(--on-accent);
@@ -574,7 +575,8 @@
 
   /* --- Buttons ----------------------------------------------------- */
   .button,
-  .gh-content .kg-btn {
+  .gh-content .kg-btn,
+  .gh-content .kg-header-card-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -814,7 +816,8 @@
     margin-bottom: var(--space-2-5);
   }
 
-  .section-heading__title {
+  .section-heading__title,
+  .gh-content :is(.kg-header-card-heading, .kg-header-card-header) {
     font-family: var(--font-display);
     font-size: var(--size-section);
     font-stretch: 125%;
@@ -824,7 +827,8 @@
     letter-spacing: var(--tracking-display);
   }
 
-  .section-heading__intro {
+  .section-heading__intro,
+  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader) {
     max-width: var(--width-intro);
     font-size: var(--size-intro);
     line-height: var(--leading-body);
@@ -2622,6 +2626,131 @@
   @media (prefers-reduced-motion: no-preference) {
     .gh-content .kg-toggle-card-icon svg {
       transition: rotate 0.2s ease;
+    }
+  }
+
+  /* --- Editor cards: header (a section intro) ----------------------------
+     Ghost's header-card CSS is off; the heading and subheading share the
+     section heading's type, the button is the brand button. The editor's
+     colour pickers write inline colours that can't follow light and dark
+     mode and can fail contrast, so brand roles replace them (!important
+     is the only way past an inline style). The "accent" background is the
+     signal band; a background image gets the dark scheme (tokens.css)
+     under a scrim; the split layout sets the image beside the text. */
+  .gh-content .kg-header-card {
+    --card-button-bg: var(--accent-fill);
+    --card-button-text: var(--on-accent);
+    position: relative;
+    isolation: isolate;
+    padding: var(--space-6) var(--space-3);
+    border: var(--hairline-width) solid var(--hairline);
+    color: var(--text);
+  }
+
+  .gh-content .kg-header-card:not(.kg-style-accent) {
+    background-color: var(--bg) !important;
+  }
+
+  .gh-content .kg-header-card.kg-style-accent {
+    --card-button-bg: var(--on-accent-button-bg);
+    --card-button-text: var(--on-accent-button-text);
+    border-color: transparent;
+  }
+
+  .gh-content .kg-header-card.kg-width-full {
+    padding-inline: var(--gutter);
+    border-inline: 0;
+  }
+
+  .gh-content .kg-header-card-content {
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  .gh-content .kg-header-card-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2-5);
+  }
+
+  .gh-content .kg-header-card-text.kg-align-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .gh-content :is(.kg-header-card-heading, .kg-header-card-header) {
+    max-width: var(--width-heading);
+    color: var(--text) !important;
+    overflow-wrap: break-word;
+  }
+
+  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader) {
+    color: var(--text-secondary) !important;
+  }
+
+  .gh-content .kg-header-card-button {
+    margin-top: var(--space-1-5);
+    background-color: var(--card-button-bg) !important;
+    color: var(--card-button-text) !important;
+  }
+
+  /* A background image: covers the card under a scrim of the ground
+     colour, so the dark scheme's text keeps its contrast on any photo. */
+  .gh-content .kg-header-card:not(.kg-layout-split) > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .gh-content .kg-header-card:not(.kg-layout-split) > picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gh-content .kg-header-card:not(.kg-layout-split):has(> picture)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+  }
+
+  /* Split: the image beside the text from 48em, above it on phones
+     (kg-swapped puts it after). */
+  .gh-content .kg-layout-split .kg-header-card-content {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .gh-content .kg-layout-split .kg-header-card-image {
+    width: 100%;
+    aspect-ratio: var(--card-image-ratio);
+    object-fit: cover;
+  }
+
+  .gh-content .kg-layout-split.kg-swapped picture {
+    order: 1;
+  }
+
+  @media (min-width: 48em) {
+    .gh-content .kg-header-card {
+      padding: var(--section-pad) var(--space-6);
+    }
+
+    .gh-content .kg-header-card.kg-width-full {
+      padding-inline: var(--gutter);
+    }
+
+    .gh-content .kg-layout-split .kg-header-card-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .gh-content .kg-layout-split .kg-header-card-image {
+      aspect-ratio: 1;
     }
   }
 
