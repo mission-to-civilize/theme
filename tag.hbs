@@ -1,0 +1,11 @@
+{{!< default}}
+{{!-- A tag's archive (/tag/{slug}/): its name and description from Ghost
+      Admin → Tags, then its posts in the shared feed. --}}
+{{#tag}}
+    {{> "page-hero" eyebrow="// Tag" title=name lead=description}}
+{{/tag}}
+
+<section class="container feed-section" aria-label="Posts">
+    {{> "post-feed"}}
+    {{pagination}}
+</section>

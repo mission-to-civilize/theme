@@ -1,0 +1,11 @@
+{{!< default}}
+{{!-- An author's archive (/author/{slug}/): their name and bio from their
+      Ghost staff profile, then their posts in the shared feed. --}}
+{{#author}}
+    {{> "page-hero" eyebrow="// Author" title=name lead=bio}}
+{{/author}}
+
+<section class="container feed-section" aria-label="Posts">
+    {{> "post-feed"}}
+    {{pagination}}
+</section>
