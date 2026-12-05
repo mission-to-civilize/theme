@@ -1,0 +1,13 @@
+{{!--
+    One post in a feed (inside {{#foreach posts}}), as an h-entry: mono
+    date and reading time, the title (its link covers the whole card),
+    and the excerpt. The post_feed_style setting picks the look: "List"
+    (rows under hairlines) or "Cards" (a grid; adds the feature image).
+--}}
+<article class="post-card h-entry">
+    <div class="post-card__body">
+        <p class="label label--caption post-card__meta"><time class="dt-published" datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time><span aria-hidden="true"> // </span><span class="visually-hidden">, </span>{{reading_time}}</p>
+        <h2 class="post-card__title p-name"><a class="post-card__link u-url" href="{{url}}">{{title}}</a></h2>
+        <p class="post-card__excerpt p-summary">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="30"}}{{/if}}</p>
+    </div>
+</article>

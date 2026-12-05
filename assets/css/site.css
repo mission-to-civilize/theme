@@ -1868,6 +1868,90 @@
       font-size: var(--size-lead);
     }
   }
+
+  /* --- Post feed (briefings archive, tag and author pages) -----------
+     List: rows under hairlines; from 48em the date sits in its own column.
+     The title's link covers the whole card, so the card shows the focus. */
+  .feed-section {
+    padding-bottom: var(--section-pad);
+  }
+
+  .post-feed--list {
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .post-card {
+    position: relative;
+  }
+
+  .post-card:has(.post-card__link:focus-visible) {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-width);
+  }
+
+  .post-card__link:focus-visible {
+    outline: none;
+  }
+
+  .post-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .post-card:hover .post-card__title {
+    color: var(--accent-text);
+  }
+
+  .post-feed--list .post-card {
+    padding-block: var(--space-3);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .post-card__meta {
+    margin-bottom: var(--space-1-5);
+  }
+
+  .post-card__title {
+    font-family: var(--font-display);
+    font-size: var(--size-card-title);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-card);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: break-word;
+  }
+
+  .post-card__excerpt {
+    max-width: var(--measure);
+    margin-top: var(--space-1-5);
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 48em) {
+    .post-feed--list .post-card__body {
+      display: grid;
+      grid-template-columns: var(--feed-date-col) minmax(0, 1fr);
+      column-gap: var(--space-4);
+    }
+
+    .post-feed--list .post-card__meta {
+      grid-row: span 2;
+      margin: 0;
+      padding-top: var(--space-chip);
+    }
+
+    .post-feed--list .post-card {
+      padding-block: var(--space-4);
+    }
+
+    .post-card__excerpt {
+      font-size: var(--size-body);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */

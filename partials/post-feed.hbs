@@ -1,0 +1,9 @@
+{{!--
+    A feed of posts (h-feed), in the look the post_feed_style setting
+    picks. Used by the briefings archive and the tag and author pages.
+--}}
+<div class="post-feed post-feed--{{#match @custom.post_feed_style "Cards"}}cards{{else}}list{{/match}} h-feed">
+    {{#foreach posts}}
+        {{> "post-card"}}
+    {{/foreach}}
+</div>

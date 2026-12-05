@@ -262,6 +262,7 @@
   --way-actions-basis: 260px;
   --faq-head-basis: 320px;  /* /join FAQ: starting column widths */
   --faq-content-basis: 560px;
+  --feed-date-col: 220px;   /* the date column in the List feed (from 48em) */
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }

@@ -1,12 +1,21 @@
 {{!< default}}
-{{!-- Briefings archive (/briefings/). Minimal M0 version; built out in M4. --}}
-<h1>Briefings</h1>
-<div class="post-feed post-feed--{{#match @custom.post_feed_style "Cards"}}cards{{else}}list{{/match}}">
-    {{#foreach posts}}
-        <article>
-            <h2><a href="{{url}}">{{title}}</a></h2>
-            <time datetime="{{date format="YYYY-MM-DD"}}">{{date}}</time>
-        </article>
-    {{/foreach}}
-</div>
-{{pagination}}
+{{!--
+    The briefings archive (/briefings/, set in routes.yaml): the newsletter
+    posts, newest first. The heading comes from an optional Ghost page with
+    the slug "briefings" (its title and excerpt), like the homepage hero
+    reads "home"; without it, the fallback copy below.
+--}}
+{{#get "pages" filter="slug:briefings" limit="1"}}
+    {{#if pages}}
+        {{#foreach pages}}
+            {{> "page-hero" eyebrow="// Newsletter archive" title=title lead=custom_excerpt}}
+        {{/foreach}}
+    {{else}}
+        {{> "page-hero" eyebrow="// Newsletter archive" title="Briefings."}}
+    {{/if}}
+{{/get}}
+
+<section class="container feed-section" aria-label="Briefings">
+    {{> "post-feed"}}
+    {{pagination}}
+</section>
