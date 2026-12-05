@@ -159,6 +159,167 @@
     transform: none;
   }
 
+  /* --- Site header ------------------------------------------------- */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .site-header__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-1-5);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-height: var(--target-min);
+    font-family: var(--font-display);
+    font-size: var(--size-logo);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-logo);
+    color: var(--text);
+  }
+
+  /* Menu button: only exists for visitors with JavaScript. */
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--target-min);
+    height: var(--target-min);
+    padding: 0;
+    background: transparent;
+    border: var(--hairline-width) solid var(--outline);
+    color: var(--text);
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__open,
+  .menu-toggle[aria-expanded="false"] .menu-toggle__close {
+    display: none;
+  }
+
+  /* The menu panel. Without JavaScript it sits in the flow below the bar;
+     with it, it drops over the page when opened. */
+  .site-menu {
+    flex-basis: 100%;
+    padding-bottom: var(--space-3);
+  }
+
+  .js .site-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0 var(--gutter) var(--space-3);
+    background: var(--bg);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .js .site-menu.is-open {
+    display: block;
+  }
+
+  .site-nav {
+    counter-reset: nav;
+    margin-bottom: var(--space-3);
+  }
+
+  .site-nav > li {
+    counter-increment: nav;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: var(--space-5-5);
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  /* Row numbers (01, 02…) are decoration; the empty alt text keeps screen
+     readers from announcing them. */
+  .site-nav__link::after {
+    content: counter(nav, decimal-leading-zero);
+    content: counter(nav, decimal-leading-zero) / "";
+    color: var(--text-label);
+  }
+
+  .site-nav__link[aria-current="page"] {
+    color: var(--accent-text);
+  }
+
+  .site-menu .button {
+    display: flex;
+    width: 100%;
+  }
+
+  @media (min-width: 60em) {
+    .site-header__bar {
+      padding-block: var(--space-2-5);
+    }
+
+    .js .menu-toggle {
+      display: none;
+    }
+
+    .site-menu,
+    .js .site-menu {
+      display: flex;
+      flex-basis: auto;
+      align-items: center;
+      gap: var(--space-3-5);
+      position: static;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: var(--space-3-5);
+      margin: 0;
+    }
+
+    .site-nav > li {
+      border: 0;
+    }
+
+    .site-nav__link {
+      min-height: var(--target-min);
+      font-size: var(--size-label);
+    }
+
+    .site-nav__link::after {
+      content: none;
+    }
+
+    .site-menu .button {
+      display: inline-flex;
+      width: auto;
+    }
+  }
+
   /* --- Logo mark ------------------------------------------------- */
   .logo-mark {
     flex: none;

@@ -1,0 +1,13 @@
+{{!--
+    The site's main call to action: cta_label, cta_url and cta_style from
+    the theme settings. An empty label falls back to "Get involved"; an
+    empty URL hides the button.
+
+    size     Passed to the button partial ("small" in the header).
+    current  true when the visitor is on the page it links to.
+--}}
+{{#if @custom.cta_label}}
+    {{> "button" label=@custom.cta_label href=@custom.cta_url style="cta" size=size current=current arrow=true}}
+{{else}}
+    {{> "button" label="Get involved" href=@custom.cta_url style="cta" size=size current=current arrow=true}}
+{{/if}}

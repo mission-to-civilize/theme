@@ -1,10 +1,41 @@
-{{!-- Site header. Minimal M0 version; built out in M1. --}}
+{{!--
+    Site header: logo and site title, the primary navigation (Ghost Admin →
+    Settings → Navigation → Primary) and the call-to-action button
+    (cta_label / cta_url / cta_style settings).
+
+    Phones: a menu button opens a panel of numbered rows. Without JavaScript
+    the rows simply show below the bar. assets/js/menu.js does the toggling;
+    the inline script in default.hbs adds the "js" class before first paint
+    so the panel starts closed without a flash.
+
+    Navigation markup is in partials/navigation.hbs. The button is marked
+    current when the page it links to is the one being shown.
+--}}
 <header class="site-header">
-    <a href="{{@site.url}}">{{@site.title}}</a>
-    <nav aria-label="Main">
-        {{navigation}}
-    </nav>
-    {{#if @custom.cta_url}}
-        <a href="{{@custom.cta_url}}" class="button {{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}">{{#if @custom.cta_label}}{{@custom.cta_label}}{{else}}Get involved{{/if}} →</a>
-    {{/if}}
+    <div class="site-header__bar container">
+        <a class="site-header__brand" href="{{@site.url}}">
+            {{> "logo"}}
+            <span class="site-header__name">{{@site.title}}</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-menu-toggle>
+            {{> "icons/menu" class="menu-toggle__open"}}
+            {{> "icons/close" class="menu-toggle__close"}}
+        </button>
+
+        <div class="site-menu" id="site-menu" data-menu>
+            <nav class="site-menu__nav" aria-label="Main">
+                {{navigation}}
+            </nav>
+            {{#post}}
+                {{#match @custom.cta_url (url)}}
+                    {{> "cta-button" size="small" current=true}}
+                {{else}}
+                    {{> "cta-button" size="small"}}
+                {{/match}}
+            {{else}}
+                {{> "cta-button" size="small"}}
+            {{/post}}
+        </div>
+    </div>
 </header>

@@ -1,0 +1,13 @@
+{{!--
+    Overrides Ghost's {{navigation}} markup for both menus (Ghost Admin →
+    Settings → Navigation). Primary renders in the header, secondary
+    (isSecondary) in the footer.
+
+    Ghost marks every /#section link as current on the homepage, because it
+    ignores the hash; links with a # are therefore never marked current.
+--}}
+<ul class="{{#if isSecondary}}footer-nav{{else}}site-nav{{/if}}" role="list">
+    {{#foreach navigation}}
+    <li><a class="{{#if isSecondary}}footer-nav__link{{else}}site-nav__link{{/if}}" href="{{url}}"{{#if current}}{{#match url "~" "#"}}{{else}} aria-current="page"{{/match}}{{/if}}>{{label}}</a></li>
+    {{/foreach}}
+</ul>

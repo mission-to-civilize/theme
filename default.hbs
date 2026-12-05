@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{meta_title}}</title>
+    {{!-- Marks JavaScript as available before first paint, so the mobile menu
+         starts closed without a flash or layout shift. --}}
+    <script>document.documentElement.classList.add("js")</script>
     {{!-- The site follows the visitor's system setting; dark is the default.
          Browsers use the first theme-color whose media matches, so light is
          listed first with its query and dark is the fallback. Values are
@@ -27,6 +30,7 @@
 
     {{> "footer"}}
 
+    <script type="module" src="{{asset "js/menu.js"}}"></script>
     {{ghost_foot}}
 </body>
 </html>

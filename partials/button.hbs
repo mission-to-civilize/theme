@@ -1,9 +1,10 @@
 {{!--
-    Button link. Renders nothing when url is empty, so an unset link
+    Button link. Renders nothing when href is empty, so an unset link
     setting hides its button instead of linking to "".
 
     label    Visible text (required).
-    url      Where it goes. Empty: nothing is rendered.
+    href     Where it goes. Empty: nothing is rendered. (Not "url": that
+             name would call Ghost's {{url}} helper inside the partial.)
     style    "signal" (default; filled orange), "outline", "on-signal"
              (dark button inside an orange section), or "cta": Signal or
              Outline, whichever the cta_style setting chooses.
@@ -12,8 +13,8 @@
     block    true makes it full width.
     current  true adds aria-current="page".
 
-    {{> "button" label="Find your mission" url="#classes" style="outline"}}
+    {{> "button" label="Find your mission" href="#classes" style="outline"}}
 --}}
-{{#if url}}
-<a href="{{url}}" class="button {{#match style "cta"}}{{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}{{else}}{{#if style}}button--{{style}}{{else}}button--signal{{/if}}{{/match}}{{#if size}} button--{{size}}{{/if}}{{#if block}} button--block{{/if}}"{{#if current}} aria-current="page"{{/if}}>{{label}}{{#if arrow}}<span class="button__arrow" aria-hidden="true">→</span>{{/if}}</a>
+{{#if href}}
+<a href="{{href}}" class="button {{#match style "cta"}}{{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}{{else}}{{#if style}}button--{{style}}{{else}}button--signal{{/if}}{{/match}}{{#if size}} button--{{size}}{{/if}}{{#if block}} button--block{{/if}}"{{#if current}} aria-current="page"{{/if}}>{{label}}{{#if arrow}}<span class="button__arrow" aria-hidden="true">→</span>{{/if}}</a>
 {{/if}}
