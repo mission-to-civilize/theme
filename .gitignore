@@ -1,0 +1,6 @@
+# Local Ghost data from compose.dev.yaml
+.ghost/
+
+node_modules/
+*.zip
+.DS_Store

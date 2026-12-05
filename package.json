@@ -1,0 +1,28 @@
+{
+  "name": "mission-to-civilize",
+  "description": "The Ghost theme for missiontocivilize.org",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "author": {
+    "name": "Mission to Civilize",
+    "email": "hello@missiontocivilize.org",
+    "url": "https://missiontocivilize.org"
+  },
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "config": {
+    "posts_per_page": 12,
+    "card_assets": true,
+    "image_sizes": {},
+    "custom": {}
+  },
+  "scripts": {
+    "test": "gscan .",
+    "ghost:up": "docker compose -f compose.dev.yaml up -d",
+    "ghost:down": "docker compose -f compose.dev.yaml down",
+    "ghost:restart": "docker compose -f compose.dev.yaml restart ghost",
+    "ghost:logs": "docker compose -f compose.dev.yaml logs -f ghost"
+  }
+}

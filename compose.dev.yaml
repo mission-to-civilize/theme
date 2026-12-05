@@ -1,0 +1,14 @@
+# Local Ghost for theme development. Not used in production.
+# Start:  npm run ghost:up   then open http://localhost:2368/ghost
+services:
+  ghost:
+    image: ghost:6-alpine
+    ports:
+      - "2368:2368"
+    environment:
+      NODE_ENV: development
+      url: http://localhost:2368
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+    volumes:
+      - ./.ghost:/var/lib/ghost/content                          # local Ghost data (git-ignored)
+      - ./:/var/lib/ghost/content/themes/mission-to-civilize     # this repo, live

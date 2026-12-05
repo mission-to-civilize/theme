@@ -1,0 +1,20 @@
+name: Deploy theme
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Skipped until the Ghost custom integration exists and its two secrets are set.
+    # Then add a repository variable DEPLOY_ENABLED=true (Settings > Secrets and variables > Actions > Variables).
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Ghost theme
+        uses: TryGhost/action-deploy-theme@v1
+        with:
+          api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
+          api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          theme-name: mission-to-civilize
+          exclude: "docs/* compose.dev.yaml .github/* CLAUDE.md"
