@@ -2272,7 +2272,9 @@
     font-weight: var(--weight-semibold);
   }
 
-  .gh-content a {
+  /* Text links only: the editor writes them without a class, while card
+     links (buttons, bookmarks) always have one and style themselves. */
+  .gh-content a:not([class]) {
     color: var(--text);
     text-decoration: underline;
     text-decoration-color: var(--accent-text);
@@ -2280,7 +2282,7 @@
     text-underline-offset: 0.25em;
   }
 
-  .gh-content a:hover {
+  .gh-content a:not([class]):hover {
     color: var(--accent-text);
   }
 
