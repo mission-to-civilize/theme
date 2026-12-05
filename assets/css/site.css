@@ -1212,6 +1212,158 @@
       line-height: var(--leading-body);
     }
   }
+  /* --- Photo credit chip (Unsplash) ------------------------------------ */
+  .photo-credit {
+    padding: var(--space-chip) var(--space-1-5);
+    background: var(--photo-chip);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .flight__figure .photo-credit {
+    margin-left: auto;
+  }
+
+  .photo-credit a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* --- 05 Flight rules -------------------------------------------------
+     Phones: the photo runs edge to edge as a band above the rules. From
+     60em: photo and rules side by side. */
+  .flight {
+    padding-top: 0;
+  }
+
+  .flight__figure {
+    position: relative;
+    height: var(--photo-phone-height);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .flight__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  .flight__figure figcaption {
+    position: absolute;
+    inset: auto var(--space-1-5) var(--space-1-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+
+  .flight__fig {
+    padding: var(--space-chip) var(--space-1-5);
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .flight__body {
+    padding-top: var(--space-5-5);
+  }
+
+  .rules {
+    margin-top: var(--space-4);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .rule {
+    display: grid;
+    grid-template-columns: var(--rule-number) minmax(0, 1fr);
+    column-gap: var(--space-2);
+    padding-block: var(--space-2-5);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .rule__number {
+    padding-top: var(--space-half);
+    font-family: var(--font-mono);
+    font-size: var(--size-caption);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--accent-text);
+  }
+
+  .rule__title {
+    margin-bottom: var(--space-chip);
+    font-size: var(--size-intro);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .rule__text {
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .flight {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-6-5);
+      padding-top: var(--section-pad);
+    }
+
+    .flight__figure {
+      flex: 1 1 var(--photo-basis);
+      min-width: 0;
+      height: auto;
+      min-height: var(--photo-min-height);
+      margin: 0;
+    }
+
+    .flight__figure figcaption {
+      inset: auto var(--space-2) var(--space-2);
+    }
+
+    .flight__body {
+      flex: 1 1 var(--width-lead);
+      min-width: 0;
+      padding-top: 0;
+    }
+
+    .rules {
+      margin-top: var(--space-4-5);
+    }
+
+    .rule {
+      column-gap: var(--space-3-5);
+      padding-block: var(--space-3);
+    }
+
+    .rule__number {
+      font-size: var(--size-label);
+    }
+
+    .rule__title {
+      font-size: var(--size-rule-title);
+    }
+
+    .rule__text {
+      font-size: var(--size-body);
+      line-height: var(--leading-body);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */

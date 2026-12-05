@@ -1,0 +1,34 @@
+{{!--
+    05 Flight rules: the shuttle photo beside five numbered rules. Copy and
+    credit from home.html. The photo is final and lives in the theme; it's
+    a toy-model composite, so it is never captioned as a real launch.
+    Below the fold, so it lazy-loads. The 640/1200px WebP copies were made
+    from how-we-fly-shuttle.jpg (kept as the source).
+--}}
+<section class="rule-top" aria-labelledby="rules-title">
+    <div class="section container flight">
+        <figure class="flight__figure scheme-dark">
+            <img class="flight__image"
+                 srcset="{{asset "images/how-we-fly-shuttle-640.webp"}} 640w, {{asset "images/how-we-fly-shuttle-1200.webp"}} 1200w"
+                 sizes="(min-width: 60em) 45vw, 100vw"
+                 src="{{asset "images/how-we-fly-shuttle-1200.webp"}}"
+                 alt="A space shuttle lifting off at golden hour, trailing flame over a dark field beneath a starry sky"
+                 width="1200" height="1800" loading="lazy" decoding="async">
+            <figcaption>
+                <span class="flight__fig">Fig. 02 — Ready</span>
+                {{> "photo-credit" name="Iván Martínez Díaz" profile="https://unsplash.com/@ivvndiaz?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" photo_url="https://unsplash.com/photos/space-shuttle-launching-at-golden-hour-YOy-ek-aBR0?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"}}
+            </figcaption>
+        </figure>
+
+        <div class="flight__body">
+            {{> "section-heading" label="05 — Flight rules" title="How we fly." id="rules-title"}}
+            <ol class="rules" role="list">
+                {{> "rule" number="R.01" title="Build for people, not vanity metrics." text="Success is measured by whose life got better."}}
+                {{> "rule" number="R.02" title="Right-size the mission." text="A finished weekend project beats an abandoned moonshot."}}
+                {{> "rule" number="R.03" title="Open by default." text="Share the code, the process and the lessons, failures included."}}
+                {{> "rule" number="R.04" title="Fly it like it matters." text="Code review, security, accessibility and privacy at every size."}}
+                {{> "rule" number="R.05" title="Leave it better than you found it." text="The project, the community and each other."}}
+            </ol>
+        </div>
+    </div>
+</section>
