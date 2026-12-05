@@ -2367,6 +2367,23 @@
     margin-top: var(--space-1-5);
   }
 
+  /* --- Editor cards: code ----------------------------------------------
+     A hairline box, like inline code. Long lines wrap rather than
+     scroll: a scrolling box would need its own keyboard stop. */
+  .gh-content pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: var(--space-2) var(--space-2-5);
+    border: var(--hairline-width) solid var(--hairline);
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text);
+  }
+
+  .gh-content pre code {
+    font-size: inherit;
+  }
+
   .gh-content figcaption a {
     text-decoration-color: currentColor;
   }
