@@ -4,6 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{meta_title}}</title>
+    {{!-- The site follows the visitor's system setting; dark is the default.
+         Browsers use the first theme-color whose media matches, so light is
+         listed first with its query and dark is the fallback. Values are
+         --palette-ground-light and --palette-ground from tokens.css. --}}
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0D10">
     {{> "fonts"}}
     <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
     <link rel="stylesheet" href="{{asset "css/site.css"}}">

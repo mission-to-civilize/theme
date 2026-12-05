@@ -162,6 +162,72 @@
   }
 }
 
+/* 3. Theme additions: values the designs use that the generated scale above
+   doesn't have. Not in tokens.json; added in the theme (owner-approved).
+   Colour-free, so no light/dark variants. */
+:root {
+  /* More text sizes from home.html, join.html and home-mobile.html */
+  --size-caption: 11px;     /* small mono: hero status line, card labels, footer bar */
+  --size-note: 13px;        /* small print under forms and buttons */
+  --size-small: 14px;       /* motto, "For example" lines */
+  --size-intro: 17px;       /* section intro paragraphs */
+  --size-body-lg: 18px;     /* manifesto and /join row paragraphs */
+  --size-rule-title: 20px;  /* flight-rule headings (Inter) */
+  --size-row-title: 32px;   /* /join "ways aboard" headings */
+  --size-logo: 12px;        /* site name beside the logo (phones) */
+
+  /* Line heights */
+  --leading-display: 0.9;   /* hero, boarding */
+  --leading-heading: 0.95;  /* section headings */
+  --leading-statement: 1.02;
+  --leading-snug: 1.5;
+  --leading-lead: 1.55;
+  --leading-body: 1.6;
+  --leading-relaxed: 1.65;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heading: 700;    /* Archivo card and statement headings */
+  --weight-display: 800;    /* Archivo section headings, hero, logo */
+  --weight-wordmark: 900;
+
+  /* Letter-spacing */
+  --tracking-logo: 0.06em;
+  --tracking-wordmark: -0.02em;
+
+  /* In-between spaces from the designs */
+  --space-half: 4px;
+  --space-1-5: 12px;
+  --space-2-5: 20px;
+  --space-3-5: 28px;
+  --space-4-5: 48px;
+  --space-5-5: 56px;
+  --space-6-5: 72px;
+
+  /* Layout */
+  --gutter: 20px;           /* page gutter on phones; 40px (--space-5) from 48em */
+  --rule-heavy: 2px;        /* the heavy rules above step and boarding columns */
+  --focus-width: 2px;
+  --target-min: 44px;       /* minimum touch target (WCAG 2.5.5 / brief) */
+  --logo-mark: 28px;        /* logo mark size (phones); 34px from 60em */
+  --measure: 68ch;          /* reading column for posts and pages */
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: var(--space-5);
+  }
+}
+
+@media (min-width: 60em) {
+  :root {
+    --size-logo: 15px;
+    --logo-mark: 34px;
+  }
+}
+
 /* Fixed-dark scope: an element with this class keeps the DARK roles in both
    themes. Used for the homepage hero (the owner's decision: the astronaut
    cutout's stepped edges read best on dark). Set the element's background to
