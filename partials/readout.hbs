@@ -1,0 +1,8 @@
+{{!-- One readout: a mono label over a short value, inside a <dl>. The
+      surrounding <dl> lays them out: the homepage telemetry strip
+      (.telemetry__grid) or /join's "You get / It takes" (.facts).
+      {{> "readout" label="Payload" value="Software that does real good"}} --}}
+<div class="readout">
+    <dt class="readout__label">{{label}}</dt>
+    <dd class="readout__value">{{value}}</dd>
+</div>

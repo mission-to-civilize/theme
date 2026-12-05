@@ -741,6 +741,23 @@
     }
   }
 
+  /* --- Readout: mono label over a short value (in a <dl>) ---------- */
+  .readout__label {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .readout__value {
+    margin: 0;
+    font-size: var(--size-small);
+    line-height: var(--leading-snug);
+  }
+
   /* --- Telemetry line (top of a page hero) ------------------------- */
   .telemetry-line {
     display: flex;
@@ -996,33 +1013,18 @@
     padding-inline: 0;
   }
 
-  .telemetry__cell {
+  .telemetry__grid > .readout {
     padding: var(--space-2-5);
   }
 
-  .telemetry__cell:nth-child(odd) {
+  .telemetry__grid > .readout:nth-child(odd) {
     border-right: var(--hairline-width) solid var(--hairline);
   }
 
-  .telemetry__cell:nth-child(-n + 2) {
+  .telemetry__grid > .readout:nth-child(-n + 2) {
     border-bottom: var(--hairline-width) solid var(--hairline);
   }
 
-  .telemetry__label {
-    margin-bottom: var(--space-1);
-    font-family: var(--font-mono);
-    font-size: var(--size-micro);
-    line-height: var(--leading-snug);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-mono);
-    color: var(--text-label);
-  }
-
-  .telemetry__value {
-    margin: 0;
-    font-size: var(--size-small);
-    line-height: var(--leading-snug);
-  }
 
   @media (min-width: 60em) {
     .telemetry__grid {
@@ -1030,32 +1032,32 @@
       padding-inline: var(--gutter);
     }
 
-    .telemetry__cell {
+    .telemetry__grid > .readout {
       padding: var(--space-3-5) var(--space-3);
       border-bottom: 0;
     }
 
-    .telemetry__cell:nth-child(-n + 2) {
+    .telemetry__grid > .readout:nth-child(-n + 2) {
       border-bottom: 0;
     }
 
-    .telemetry__cell:not(:last-child) {
+    .telemetry__grid > .readout:not(:last-child) {
       border-right: var(--hairline-width) solid var(--hairline);
     }
 
-    .telemetry__cell:first-child {
+    .telemetry__grid > .readout:first-child {
       padding-left: 0;
     }
 
-    .telemetry__cell:last-child {
+    .telemetry__grid > .readout:last-child {
       padding-right: 0;
     }
 
-    .telemetry__label {
+    .telemetry__grid .readout__label {
       margin-bottom: var(--space-1-5);
     }
 
-    .telemetry__value {
+    .telemetry__grid .readout__value {
       font-size: var(--size-body);
     }
   }
