@@ -43,6 +43,15 @@
   </ol>
   <p class="label" style="margin-bottom: var(--space-2)">Text link</p>
   <p style="margin-bottom: var(--space-5)"><a class="text-link" href="#">How governance works</a></p>
+  <p class="label" style="margin-bottom: var(--space-2)">Telemetry line</p>
+  {{> "telemetry-line" start="MTC // Boarding" status="Open to everyone" end="Cost to board: Free"}}
+  <p class="label" style="margin-block: var(--space-5) var(--space-2)">Way aboard (/join row) with readouts and a note</p>
+  <ul class="ways__list" role="list" style="margin-bottom: var(--space-5)">
+    {{#> "join/way" label="02 / Chat" title="Say hello" text="Our Discord server is where people meet, ask questions and find a project." gets="Real-time conversation with builders." takes="Picking your role and reading the code of conduct."}}
+      {{> "button" label="Join the Discord" href="#" arrow=true block=true}}
+      <p class="note">Free Discord account required.</p>
+    {{/"join/way"}}
+  </ul>
   <p class="label" style="margin-bottom: var(--space-2)">Signup form: stacked, with note (as on /join)</p>
   <div style="max-width: 420px">
     {{> "signup-form" id="sheet-email" note=true}}
