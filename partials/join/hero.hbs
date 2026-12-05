@@ -1,0 +1,13 @@
+{{!--
+    /join hero: telemetry line, eyebrow, then the join page's title (h1)
+    and excerpt (intro). Use inside {{#post}}. Copy outside the page
+    fields is from join.html.
+--}}
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+        {{> "telemetry-line" start="MTC // Boarding" status="Open to everyone" end="Cost to board: Free" extra_class="page-hero__telemetry"}}
+        <p class="label label--accent page-hero__eyebrow">// Get involved</p>
+        <h1 class="page-hero__title" id="page-title">{{title}}</h1>
+        {{#if custom_excerpt}}<p class="page-hero__lead">{{custom_excerpt}}</p>{{/if}}
+    </div>
+</section>

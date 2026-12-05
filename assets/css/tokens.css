@@ -256,6 +256,7 @@
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */
+  --width-page-lead: 640px; /* /join intro paragraph */
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }

@@ -1630,6 +1630,54 @@
       padding: var(--space-4) var(--space-4) var(--space-4) 0;
     }
   }
+
+  /* --- Page hero (/join) --------------------------------------------
+     Follows the page theme (unlike the homepage's dark stage). */
+  .page-hero__inner {
+    padding-block: var(--space-2-5) var(--space-6-5);
+  }
+
+  .page-hero__telemetry {
+    padding-bottom: var(--space-4);
+  }
+
+  .page-hero__eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .page-hero__title {
+    max-width: var(--width-statement);
+    font-family: var(--font-display);
+    font-size: var(--size-hero);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: var(--leading-display);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .page-hero__lead {
+    max-width: var(--width-page-lead);
+    margin-top: var(--space-3);
+    font-size: var(--size-intro);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .page-hero__inner {
+      padding-top: var(--space-5-5);
+    }
+
+    .page-hero__telemetry {
+      padding-bottom: var(--space-5-5);
+    }
+
+    .page-hero__lead {
+      margin-top: var(--space-4);
+      font-size: var(--size-lead);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */

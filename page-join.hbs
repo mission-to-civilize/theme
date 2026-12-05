@@ -1,8 +1,12 @@
 {{!< default}}
-{{!-- /join/ (the Ghost page with slug "join"). Minimal M0 stub; built out in M3. --}}
+{{!--
+    /join/: the Ghost page with the slug "join". Its title, excerpt and
+    content (the "Good to know" FAQ) are edited in Ghost; the ways aboard
+    and Becoming Crew are template-driven (BRIEF.md 3), with their links
+    from the theme settings. One partial per section, in page order.
+--}}
 {{#post}}
-<h1>{{title}}</h1>
-{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+{{> "join/hero"}}
 {{#if @custom.github_proposals_url}}<a href="{{@custom.github_proposals_url}}">Propose a project →</a>{{/if}}
 {{content}}
 {{/post}}
