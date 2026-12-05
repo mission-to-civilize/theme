@@ -289,12 +289,12 @@
 
 /* Fixed-dark scope: an element with this class keeps the DARK roles in both
    themes. Used for the homepage hero (the owner's decision: the astronaut
-   cutout's stepped edges read best on dark) and for editor header cards with a
-   background photo. Set the element's background to
+   cutout's stepped edges read best on dark) and for editor header and signup
+   cards with a background photo. Set the element's background to
    var(--bg) so the band itself is dark. Must stay in step with the dark
    values in :root above. */
 .scheme-dark,
-.gh-content .kg-header-card:not(.kg-layout-split, .kg-style-accent):has(> picture) {
+.gh-content :is(.kg-header-card, .kg-signup-card):not(.kg-layout-split, .kg-style-accent):has(> picture) {
   color-scheme: dark;
   --bg: var(--palette-ground);
   --text: var(--palette-ink);

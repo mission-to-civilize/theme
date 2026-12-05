@@ -487,7 +487,7 @@
      Text on --accent-fill uses the on-accent roles; buttons inside it
      become dark (see .button--on-signal). */
   .band-signal,
-  .gh-content .kg-header-card.kg-style-accent {
+  .gh-content :is(.kg-header-card, .kg-signup-card).kg-style-accent {
     --text: var(--on-accent);
     --text-secondary: var(--on-accent);
     --text-label: var(--on-accent);
@@ -576,7 +576,8 @@
   /* --- Buttons ----------------------------------------------------- */
   .button,
   .gh-content .kg-btn,
-  .gh-content .kg-header-card-button {
+  .gh-content .kg-header-card-button,
+  .gh-content .kg-signup-card-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -649,7 +650,8 @@
   }
 
   /* --- Form field -------------------------------------------------- */
-  .field {
+  .field,
+  .gh-content .kg-signup-card-input {
     width: 100%;
     min-height: var(--field-height);
     padding: 0 var(--space-2);
@@ -661,7 +663,8 @@
     font-size: var(--size-body);
   }
 
-  .field::placeholder {
+  .field::placeholder,
+  .gh-content .kg-signup-card-input::placeholder {
     color: var(--placeholder, var(--text-secondary));
     opacity: 1;
   }
@@ -682,60 +685,76 @@
     margin-top: var(--space-1);
   }
 
-  .signup__row {
+  .signup__row,
+  .gh-content .kg-signup-card-fields {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
   }
 
-  .signup--inline .signup__row {
+  .signup--inline .signup__row,
+  .gh-content .kg-signup-card-fields {
     flex-flow: row wrap;
   }
 
   /* The field takes the row's spare room; when the button wraps to its
      own row it grows to full width, as on phones. */
-  .signup--inline .signup__field {
+  .signup--inline .signup__field,
+  .gh-content .kg-signup-card-input {
     flex: 999 1 var(--field-min);
     min-width: 0;
   }
 
-  .signup--inline .signup__button {
+  .signup--inline .signup__button,
+  .gh-content .kg-signup-card-button {
     flex: 1 0 auto;
   }
 
-  .signup__button {
+  .signup__button,
+  .gh-content .kg-signup-card-button {
     min-height: var(--field-height);
     cursor: pointer;
   }
 
-  .signup.loading .signup__button {
+  .signup.loading .signup__button,
+  .gh-content .kg-signup-card-form.loading .kg-signup-card-button {
     cursor: progress;
   }
 
   .signup__loading,
   .signup__success,
-  .signup__error:empty {
+  .signup__error:empty,
+  .gh-content .kg-signup-card-success,
+  .gh-content .kg-signup-card-error:empty,
+  .gh-content .kg-signup-card-button-loading,
+  .gh-content .kg-signup-card-form.loading .kg-signup-card-button-default {
     display: none;
   }
 
   .signup.loading .signup__loading,
-  .signup.success .signup__success {
+  .signup.success .signup__success,
+  .gh-content .kg-signup-card-form.success .kg-signup-card-success {
     display: block;
   }
 
   .signup__status,
-  .signup__error {
+  .signup__error,
+  .gh-content .kg-signup-card-success,
+  .gh-content .kg-signup-card-error {
     font-size: var(--size-small);
     line-height: var(--leading-snug);
   }
 
   .signup__success,
-  .signup__error {
+  .signup__error,
+  .gh-content .kg-signup-card-success,
+  .gh-content .kg-signup-card-error {
     font-weight: var(--weight-medium);
   }
 
   /* --- Note: small print under a form or button ----------------- */
-  .note {
+  .note,
+  .gh-content .kg-signup-card-disclaimer {
     font-size: var(--size-note);
     line-height: var(--leading-snug);
     color: var(--text-secondary);
@@ -817,7 +836,7 @@
   }
 
   .section-heading__title,
-  .gh-content :is(.kg-header-card-heading, .kg-header-card-header) {
+  .gh-content :is(.kg-header-card-heading, .kg-header-card-header, .kg-signup-card-heading) {
     font-family: var(--font-display);
     font-size: var(--size-section);
     font-stretch: 125%;
@@ -828,7 +847,7 @@
   }
 
   .section-heading__intro,
-  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader) {
+  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader, .kg-signup-card-subheading) {
     max-width: var(--width-intro);
     font-size: var(--size-intro);
     line-height: var(--leading-body);
@@ -2629,15 +2648,15 @@
     }
   }
 
-  /* --- Editor cards: header (a section intro) ----------------------------
-     Ghost's header-card CSS is off; the heading and subheading share the
+  /* --- Editor cards: header and signup (section intros) -----------------
+     Ghost's CSS for both is off; the heading and subheading share the
      section heading's type, the button is the brand button. The editor's
      colour pickers write inline colours that can't follow light and dark
      mode and can fail contrast, so brand roles replace them (!important
      is the only way past an inline style). The "accent" background is the
      signal band; a background image gets the dark scheme (tokens.css)
      under a scrim; the split layout sets the image beside the text. */
-  .gh-content .kg-header-card {
+  .gh-content :is(.kg-header-card, .kg-signup-card) {
     --card-button-bg: var(--accent-fill);
     --card-button-text: var(--on-accent);
     position: relative;
@@ -2647,69 +2666,72 @@
     color: var(--text);
   }
 
-  .gh-content .kg-header-card:not(.kg-style-accent) {
+  .gh-content :is(.kg-header-card, .kg-signup-card):not(.kg-style-accent) {
     background-color: var(--bg) !important;
   }
 
-  .gh-content .kg-header-card.kg-style-accent {
+  .gh-content :is(.kg-header-card, .kg-signup-card).kg-style-accent {
     --card-button-bg: var(--on-accent-button-bg);
     --card-button-text: var(--on-accent-button-text);
     border-color: transparent;
   }
 
-  .gh-content .kg-header-card.kg-width-full {
+  .gh-content :is(.kg-header-card, .kg-signup-card).kg-width-full {
     padding-inline: var(--gutter);
     border-inline: 0;
   }
 
-  .gh-content .kg-header-card-content {
+  .gh-content :is(.kg-header-card-content, .kg-signup-card-content) {
     max-width: var(--container-max);
     margin-inline: auto;
   }
 
-  .gh-content .kg-header-card-text {
+  .gh-content :is(.kg-header-card-text, .kg-signup-card-text) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2-5);
   }
 
-  .gh-content .kg-header-card-text.kg-align-center {
+  .gh-content :is(.kg-header-card-text, .kg-signup-card-text).kg-align-center {
     align-items: center;
     text-align: center;
   }
 
-  .gh-content :is(.kg-header-card-heading, .kg-header-card-header) {
+  .gh-content :is(.kg-header-card-heading, .kg-header-card-header, .kg-signup-card-heading) {
     max-width: var(--width-heading);
     color: var(--text) !important;
     overflow-wrap: break-word;
   }
 
-  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader) {
+  .gh-content :is(.kg-header-card-subheading, .kg-header-card-subheader, .kg-signup-card-subheading) {
     color: var(--text-secondary) !important;
   }
 
   .gh-content .kg-header-card-button {
     margin-top: var(--space-1-5);
+  }
+
+  .gh-content :is(.kg-header-card-button, .kg-signup-card-button) {
     background-color: var(--card-button-bg) !important;
     color: var(--card-button-text) !important;
   }
 
   /* A background image: covers the card under a scrim of the ground
      colour, so the dark scheme's text keeps its contrast on any photo. */
-  .gh-content .kg-header-card:not(.kg-layout-split) > picture {
+  .gh-content :is(.kg-header-card, .kg-signup-card):not(.kg-layout-split) > picture {
     position: absolute;
     inset: 0;
     z-index: -2;
   }
 
-  .gh-content .kg-header-card:not(.kg-layout-split) > picture img {
+  .gh-content :is(.kg-header-card, .kg-signup-card):not(.kg-layout-split) > picture img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .gh-content .kg-header-card:not(.kg-layout-split):has(> picture)::before {
+  .gh-content :is(.kg-header-card, .kg-signup-card):not(.kg-layout-split):has(> picture)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2719,13 +2741,13 @@
 
   /* Split: the image beside the text from 48em, above it on phones
      (kg-swapped puts it after). */
-  .gh-content .kg-layout-split .kg-header-card-content {
+  .gh-content .kg-layout-split :is(.kg-header-card-content, .kg-signup-card-content) {
     display: grid;
     gap: var(--space-4);
     align-items: center;
   }
 
-  .gh-content .kg-layout-split .kg-header-card-image {
+  .gh-content .kg-layout-split :is(.kg-header-card-image, .kg-signup-card-image) {
     width: 100%;
     aspect-ratio: var(--card-image-ratio);
     object-fit: cover;
@@ -2735,21 +2757,58 @@
     order: 1;
   }
 
+  /* Signup card extras: the form (shared with the theme's signup form
+     above), its messages and Ghost's loading dots, shown only while
+     sending. editor-cards.js adds the visible label. */
+  .gh-content .kg-signup-card-form {
+    width: 100%;
+    max-width: var(--width-page-lead);
+    text-align: start;
+  }
+
+  .gh-content .kg-signup-card-button-loading svg {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .gh-content .kg-signup-card-form.loading .kg-signup-card-button-loading {
+    display: block;
+  }
+
+  .gh-content :is(.kg-signup-card-success, .kg-signup-card-error) {
+    margin-top: var(--space-1);
+  }
+
+  .gh-content .kg-signup-card-disclaimer {
+    color: var(--text-secondary) !important;
+  }
+
+  .gh-content :is(.kg-signup-card-success, .kg-signup-card-error) {
+    color: var(--text) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gh-content .kg-signup-card-button-loading * {
+      animation: none !important;
+    }
+  }
+
   @media (min-width: 48em) {
-    .gh-content .kg-header-card {
+    .gh-content :is(.kg-header-card, .kg-signup-card) {
       padding: var(--section-pad) var(--space-6);
     }
 
-    .gh-content .kg-header-card.kg-width-full {
+    .gh-content :is(.kg-header-card, .kg-signup-card).kg-width-full {
       padding-inline: var(--gutter);
     }
 
-    .gh-content .kg-layout-split .kg-header-card-content {
+    .gh-content .kg-layout-split :is(.kg-header-card-content, .kg-signup-card-content) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6);
     }
 
-    .gh-content .kg-layout-split .kg-header-card-image {
+    .gh-content .kg-layout-split :is(.kg-header-card-image, .kg-signup-card-image) {
       aspect-ratio: 1;
     }
   }
