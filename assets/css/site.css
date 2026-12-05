@@ -159,6 +159,17 @@
     transform: none;
   }
 
+  /* --- Logo mark ------------------------------------------------- */
+  .logo-mark {
+    flex: none;
+    width: var(--logo-mark);
+    height: var(--logo-mark);
+  }
+
+  .logo-mark__cursor {
+    fill: var(--accent-text);
+  }
+
   /* --- The contrasting band (one per page) -------------------------
      Remaps the roles to the --inverse-* set, so everything inside it
      (labels, headings, rules, buttons) needs no band-specific rules. */
