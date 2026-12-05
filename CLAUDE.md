@@ -13,7 +13,8 @@ The build plan, decisions and acceptance criteria are in `docs/handoff/BRIEF.md`
 | `npm run ghost:restart` | Restart Ghost. Needed after adding a new template file or changing `package.json` |
 | `npm run ghost:logs` | Ghost's logs. Check here first when something doesn't render |
 | `npm run ghost:down` | Stops local Ghost. Its data stays in the `ghost-content` Docker volume; `docker compose -f compose.dev.yaml down -v` wipes it |
-| `npm test` | Runs gscan on the theme. Must report no errors before any commit |
+| `npm test` | Runs gscan on the theme, and checks `partials/private-styles.hbs` is current. Must report no errors before any commit |
+| `npm run private-styles` | Regenerates `partials/private-styles.hbs` (the private page's inline styles and fonts). Run after changing `tokens.css`, `site.css` or `partials/fonts.hbs` |
 | `npx lighthouse <url> --view` | Lighthouse report for a page (mobile by default). Check it at the end of every section |
 | `npx @axe-core/cli <url>` | Automated accessibility scan. Must be clean at the end of every section |
 
