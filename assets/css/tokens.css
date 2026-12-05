@@ -110,7 +110,7 @@
      card). The approved desktop clamps apply from 48em; see the media
      query after the light roles. */
   --size-hero: clamp(32px, 10.25vw, 56px);
-  --size-section: 34px;
+  --size-section: clamp(28px, 9.4vw, 34px);
   --size-statement: 28px;
   --size-boarding: clamp(32px, 10.25vw, 44px);
   --size-wordmark: clamp(38px, 9.4vw, 140px);
@@ -239,6 +239,7 @@
   --width-statement: 1180px; /* mission statement heading */
   --width-heading: 900px;   /* long section headings */
   --step-min: 240px;        /* narrowest step column before steps wrap */
+  --scale-dot: 9px;         /* the dot on the mission-scale line */
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */

@@ -1107,6 +1107,111 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+  /* --- 04 Mission scale ------------------------------------------------ */
+  .scale-grid {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .scale-card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3);
+    border: var(--hairline-width) solid var(--hairline);
+  }
+
+  .scale {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .scale__track {
+    position: relative;
+    flex: 1 1 auto;
+    height: var(--hairline-width);
+    background: var(--outline);
+  }
+
+  .scale__dot {
+    position: absolute;
+    top: 50%;
+    width: var(--scale-dot);
+    height: var(--scale-dot);
+    border-radius: var(--radius-dot);
+    background: var(--accent-text);
+    transform: translate(-50%, -50%);
+  }
+
+  .scale--start .scale__dot { left: 8%; }
+  .scale--middle .scale__dot { left: 50%; }
+  .scale--end .scale__dot { left: 92%; }
+
+  /* Shrinks with narrow cards so "ORGANIZATIONS" never spills out; full
+     size wherever the card is wide enough (as at 1440px). */
+  .scale-card__title {
+    margin: var(--space-5) 0 var(--space-1-5);
+    font-family: var(--font-display);
+    font-size: min(var(--size-card-title), 100cqi / 11.5);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-card);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .scale-card__text {
+    margin-bottom: var(--space-3-5);
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  .scale-card__example {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: var(--hairline-width) solid var(--hairline);
+    font-size: var(--size-small);
+    line-height: var(--leading-snug);
+    color: var(--text-secondary);
+  }
+
+  .scale-card__example-label {
+    margin-right: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  @media (min-width: 60em) {
+    .scale-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: var(--space-5-5);
+    }
+
+    .scale-card {
+      padding: var(--space-4);
+    }
+
+    .scale-card__title {
+      margin-top: var(--space-6-5);
+    }
+
+    .scale-card__text {
+      font-size: var(--size-body);
+      line-height: var(--leading-body);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */

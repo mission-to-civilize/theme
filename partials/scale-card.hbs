@@ -1,0 +1,22 @@
+{{!--
+    Mission-scale card (an <li> in .scale-grid): a Weekend → Years scale
+    with a dot, a heading, a sentence and a "For example" line.
+
+    position  "start", "middle" or "end": where the dot sits on the scale.
+    title     Heading.
+    text      Sentence.
+    example   The "For example" line.
+
+    The scale is drawn, so screen readers get it as one short text image.
+    That wording is not from the design: pending the owner's decision.
+--}}
+<li class="scale-card">
+    <p class="scale scale--{{position}}" role="img" aria-label="Mission length, from a weekend to years: {{#match position "start"}}near the weekend end{{else match position "end"}}near the years end{{else}}midway{{/match}}">
+        <span>Weekend</span>
+        <span class="scale__track"><span class="scale__dot"></span></span>
+        <span>Years</span>
+    </p>
+    <h3 class="scale-card__title">{{title}}</h3>
+    <p class="scale-card__text">{{text}}</p>
+    <p class="scale-card__example"><span class="scale-card__example-label">For example</span> {{example}}</p>
+</li>
