@@ -2786,6 +2786,14 @@
     order: 1;
   }
 
+  /* Ghost hides signup cards until Portal's script shows them (when
+     anyone may sign up and nobody is signed in), which shifts the page as
+     it loads. The theme knows the same thing at render time (signup-open
+     on <body>, default.hbs), so the card is there from the first paint. */
+  .signup-open .gh-content .kg-signup-card {
+    display: block !important;
+  }
+
   /* Signup card extras: the form (shared with the theme's signup form
      above), its messages and Ghost's loading dots, shown only while
      sending. editor-cards.js adds the visible label. */

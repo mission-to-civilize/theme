@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{{asset "css/site.css"}}">
     {{ghost_head}}
 </head>
-<body class="{{body_class}}">
+<body class="{{body_class}}{{#if @site.allow_self_signup}}{{#unless @member}} signup-open{{/unless}}{{/if}}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     {{> "header"}}
