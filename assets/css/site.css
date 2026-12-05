@@ -552,7 +552,8 @@
   /* The dot is drawn, not a glyph: the brand's ◐ and ○ aren't in the
      subset fonts. Filled, half or hollow, so the state isn't shown by
      colour alone. */
-  .status__dot {
+  .status__dot,
+  .gh-content .kg-callout-card::before {
     display: inline-block;
     width: 0.75em;
     height: 0.75em;
@@ -562,7 +563,8 @@
     vertical-align: -0.05em;
   }
 
-  .status__dot--active {
+  .status__dot--active,
+  .gh-content .kg-callout-card::before {
     background: currentColor;
   }
 
@@ -571,7 +573,8 @@
   }
 
   /* --- Buttons ----------------------------------------------------- */
-  .button {
+  .button,
+  .gh-content .kg-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -590,13 +593,16 @@
     text-underline-offset: 0.3em;
   }
 
-  .button:hover {
+  .button:hover,
+  .gh-content .kg-btn:hover {
     text-decoration: underline;
     text-decoration-thickness: var(--hairline-width);
   }
 
   .button--signal,
-  .button--signal:hover {
+  .button--signal:hover,
+  .gh-content .kg-btn,
+  .gh-content .kg-btn:hover {
     background: var(--accent-fill);
     color: var(--on-accent);
   }
@@ -2384,6 +2390,122 @@
 
   .gh-content pre code {
     font-size: inherit;
+  }
+
+  /* --- Editor cards: button, callout, bookmark --------------------------
+     Ghost's own CSS for these three is off (card_assets.exclude in
+     package.json), so they're styled here like the rest of the theme.
+     The button card is the signal button (see .button). */
+  .gh-content .kg-button-card {
+    display: flex;
+  }
+
+  .gh-content .kg-align-center {
+    justify-content: center;
+  }
+
+  /* Callout: a telemetry note. A hairline panel led by the filled status
+     dot (see .status__dot). Every editor colour gets this one look. */
+  .gh-content .kg-callout-card {
+    display: flex;
+    gap: var(--space-1-5);
+    padding: var(--space-2-5);
+    border: var(--hairline-width) solid var(--hairline);
+    color: var(--text);
+  }
+
+  .gh-content .kg-callout-card::before {
+    content: "";
+    flex: none;
+    margin: 0.45em 0 0;
+    color: var(--accent-text);
+  }
+
+  .gh-content .kg-callout-emoji {
+    flex: none;
+  }
+
+  /* Bookmark: a hairline panel; the whole panel is the link. */
+  .gh-content .kg-bookmark-container {
+    display: flex;
+    flex-direction: column-reverse;
+    border: var(--hairline-width) solid var(--hairline);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .gh-content .kg-bookmark-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2-5);
+  }
+
+  .gh-content .kg-bookmark-title {
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .gh-content .kg-bookmark-container:hover .kg-bookmark-title {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline-width);
+    text-underline-offset: 0.3em;
+  }
+
+  .gh-content .kg-bookmark-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: var(--space-1);
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  .gh-content .kg-bookmark-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .gh-content .kg-bookmark-icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .gh-content .kg-bookmark-author + .kg-bookmark-publisher::before {
+    content: "// ";
+  }
+
+  .gh-content .kg-bookmark-thumbnail img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--card-image-ratio);
+    object-fit: cover;
+  }
+
+  @media (min-width: 40em) {
+    .gh-content .kg-bookmark-container {
+      flex-direction: row;
+    }
+
+    .gh-content .kg-bookmark-thumbnail {
+      flex: 0 0 33%;
+      border-left: var(--hairline-width) solid var(--hairline);
+    }
+
+    .gh-content .kg-bookmark-thumbnail img {
+      aspect-ratio: auto;
+    }
   }
 
   .gh-content figcaption a {
