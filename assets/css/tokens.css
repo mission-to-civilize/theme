@@ -185,6 +185,7 @@
   --size-caption: 11px;     /* small mono: hero status line, card labels, footer bar */
   --size-note: 13px;        /* small print under forms and buttons */
   --size-small: 14px;       /* motto, "For example" lines */
+  --size-body-sm: 15px;     /* card and step text on phones */
   --size-intro: 17px;       /* section intro paragraphs */
   --size-body-lg: 18px;     /* manifesto and /join row paragraphs */
   --size-rule-title: 20px;  /* flight-rule headings (Inter) */
@@ -232,6 +233,7 @@
   --section-pad: 72px;      /* section top/bottom padding (phones); 120px from 60em */
   --section-pad-lead: 80px; /* larger top padding for open sections (phones); 140px from 60em */
   --width-statement: 1180px; /* mission statement heading */
+  --step-min: 240px;        /* narrowest step column before steps wrap */
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */

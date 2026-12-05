@@ -1,0 +1,13 @@
+{{!-- 02 Launch sequence: the page's one contrasting band (.band-inverse:
+      light in dark mode, dark in light mode). Four steps. Copy from home.html. --}}
+<section class="band-inverse" id="sequence" aria-labelledby="sequence-title">
+    <div class="section container">
+        {{> "section-heading" label="02 — Launch sequence" title="From idea" line2="to impact." id="sequence-title" intro="Every mission, big or small, runs the same flight plan. Light enough for a weekend, sturdy enough for something people will rely on for years."}}
+        <ol class="steps" role="list">
+            {{#> "step" label="T−03" title="Assemble"}}Join, say hello and find people whose skills complete yours. First flight? Every crew has one.{{/"step"}}
+            {{#> "step" label="T−02" title="Define"}}Pick a problem worth solving, size it honestly, and write down who it helps and how you'll know.{{/"step"}}
+            {{#> "step" label="T−01" title="Build"}}Work in short cycles, in the open, with mentors and peers checking your trajectory.{{/"step"}}
+            {{#> "step" label="T−00" title="Launch"}}Ship it to real people, measure what changed, then maintain it, hand it off or plan the next flight.{{/"step"}}
+        </ol>
+    </div>
+</section>

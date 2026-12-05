@@ -1,0 +1,12 @@
+{{!--
+    One step in a sequence (an <li> inside <ol class="steps">): a mono label,
+    a display heading, then the block's content as the description.
+    Used for the homepage launch sequence and /join's Becoming Crew steps.
+
+    {{#> "step" label="T−03" title="Assemble"}}Join, say hello…{{/"step"}}
+--}}
+<li class="step">
+    <p class="step__label">{{label}}</p>
+    <h3 class="step__title">{{title}}</h3>
+    <p class="step__text">{{> @partial-block}}</p>
+</li>
