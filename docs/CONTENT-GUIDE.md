@@ -2,7 +2,7 @@
 
 How to write and build on missiontocivilize.org in Ghost Admin, without touching code. It covers posts (briefings), pages, which editor card gives which look, images, and the words we use.
 
-The rule of thumb: if it's prose, it goes in the editor. A few short values (links, the main button, the status line) are theme settings in **Settings → Design → Site-wide**; the README lists them. Everything else is built into the theme on purpose.
+The rule of thumb: if it's prose, it goes in the editor. A few short values (links, the main button, the status line) are theme settings in **Settings → Design & branding → Site-wide**; the README lists them. Everything else is built into the theme on purpose.
 
 ## Write a briefing (a post)
 
