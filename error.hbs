@@ -1,0 +1,14 @@
+{{!< default}}
+{{!--
+    Errors: a missing page (404) or anything else Ghost can't render. The
+    page hero with the "Signal lost" status line, a short message, and a
+    way home.
+--}}
+{{#match statusCode 404}}
+    {{> "page-hero" start="MTC // Ground control" status="Signal lost" end=(concat "Error " statusCode) title="Page not found." lead="There's nothing at this address. The page may have moved, or the link may be wrong."}}
+{{else}}
+    {{> "page-hero" start="MTC // Ground control" status="Signal lost" end=(concat "Error " statusCode) title="Something went wrong." lead="We couldn't load this page. Try again in a moment."}}
+{{/match}}
+<div class="container error-actions">
+    {{> "button" label="Back to home" href=@site.url arrow="back"}}
+</div>

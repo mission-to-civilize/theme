@@ -2201,6 +2201,11 @@
     }
   }
 
+  /* --- Error page: the way home, under the page hero ------------- */
+  .error-actions {
+    padding-bottom: var(--section-pad);
+  }
+
   /* --- Page content (page.hbs and the custom page templates) --------
      Room above when there's no visible title block, and below; none
      inside a full-width card that opens or closes the page. */
