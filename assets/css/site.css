@@ -131,6 +131,15 @@
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
+
+  /* Vertical rhythm for page sections. */
+  .section {
+    padding-block: var(--section-pad);
+  }
+
+  .section--lead {
+    padding-top: var(--section-pad-lead);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -859,6 +868,52 @@
 
     .telemetry__value {
       font-size: var(--size-body);
+    }
+  }
+  /* --- 01 The mission ------------------------------------------------ */
+  .mission__label {
+    margin-bottom: var(--space-3);
+  }
+
+  .mission__statement {
+    max-width: var(--width-statement);
+    font-family: var(--font-display);
+    font-size: var(--size-statement);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-statement);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .mission__muted {
+    color: var(--text-muted);
+  }
+
+  .mission__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+    margin-top: var(--space-4);
+    font-size: var(--size-body);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .mission__label {
+      margin-bottom: var(--space-4);
+    }
+
+    .mission__body {
+      flex-direction: row;
+      gap: var(--space-4-5);
+      margin-top: var(--space-6);
+      font-size: var(--size-body-lg);
+    }
+
+    .mission__body > p {
+      flex: 1 1 0;
     }
   }
 }

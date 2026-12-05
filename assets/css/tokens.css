@@ -229,6 +229,9 @@
   --focus-width: 2px;
   --target-min: 44px;       /* minimum touch target (WCAG 2.5.5 / brief) */
   --logo-mark: 28px;        /* logo mark size (phones); 34px from 60em */
+  --section-pad: 72px;      /* section top/bottom padding (phones); 120px from 60em */
+  --section-pad-lead: 80px; /* larger top padding for open sections (phones); 140px from 60em */
+  --width-statement: 1180px; /* mission statement heading */
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */
@@ -246,6 +249,8 @@
   :root {
     --size-logo: 15px;
     --logo-mark: 34px;
+    --section-pad: 120px;
+    --section-pad-lead: 140px;
   }
 }
 
