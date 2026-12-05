@@ -8,6 +8,6 @@
 --}}
 <ul class="{{#if isSecondary}}footer-nav{{else}}site-nav{{/if}}" role="list">
     {{#foreach navigation}}
-    <li><a class="{{#if isSecondary}}footer-nav__link{{else}}site-nav__link{{/if}}" href="{{url}}"{{#if current}}{{#match url "~" "#"}}{{else}} aria-current="page"{{/match}}{{/if}}>{{label}}</a></li>
+    <li><a class="{{#if ../isSecondary}}footer-nav__link{{else}}site-nav__link{{/if}}" href="{{url}}"{{#if current}}{{#match url "~" "#"}}{{else}} aria-current="page"{{/match}}{{/if}}>{{label}}</a></li>
     {{/foreach}}
 </ul>

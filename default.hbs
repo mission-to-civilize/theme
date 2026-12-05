@@ -14,6 +14,8 @@
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0B0D10">
+    {{!-- IndieWeb rel="me": the GitHub org is a profile the org controls. --}}
+    {{#if @custom.github_org_url}}<link rel="me" href="{{@custom.github_org_url}}">{{/if}}
     {{> "fonts"}}
     <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
     <link rel="stylesheet" href="{{asset "css/site.css"}}">

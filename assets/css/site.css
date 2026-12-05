@@ -320,6 +320,90 @@
     }
   }
 
+  /* --- Site footer ------------------------------------------------- */
+  .site-footer {
+    padding-block: var(--space-6-5) var(--space-5);
+  }
+
+  .site-footer__wordmark {
+    font-family: var(--font-display);
+    font-size: var(--size-wordmark);
+    font-stretch: 125%;
+    font-weight: var(--weight-wordmark);
+    line-height: var(--leading-wordmark);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wordmark);
+    color: var(--wordmark);
+    overflow-wrap: normal;
+  }
+
+  .site-footer__wordmark::before {
+    content: attr(data-wordmark);
+    content: attr(data-wordmark) / "";
+  }
+
+  .site-footer__motto {
+    margin-top: var(--space-3-5);
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-secondary);
+  }
+
+  .site-footer__motto-gloss {
+    color: var(--accent-text);
+  }
+
+  .site-footer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: var(--hairline-width) solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: var(--size-caption);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3-5);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3-5);
+  }
+
+  .footer-nav:empty {
+    display: none;
+  }
+
+  .footer-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    color: var(--text);
+  }
+
+  .footer-nav__link:hover {
+    color: var(--accent-text);
+  }
+
+  .footer-nav__link[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+
   /* --- Logo mark ------------------------------------------------- */
   .logo-mark {
     flex: none;

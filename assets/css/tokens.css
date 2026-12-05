@@ -177,6 +177,7 @@
   --size-logo: 12px;        /* site name beside the logo (phones) */
 
   /* Line heights */
+  --leading-wordmark: 0.85; /* footer wordmark */
   --leading-display: 0.9;   /* hero, boarding */
   --leading-heading: 0.95;  /* section headings */
   --leading-statement: 1.02;
