@@ -1,0 +1,14 @@
+{{!--
+    "Get the briefing" at the end of a post: the newsletter form for
+    visitors who aren't signed-in members. Copy from join.html.
+--}}
+{{#unless @member}}
+<aside class="canvas post-signup" aria-labelledby="post-signup-title">
+    <div class="post-signup__inner rule-heavy">
+        <p class="label label--accent">01 / Email</p>
+        <h2 class="post-signup__title" id="post-signup-title">Get the briefing</h2>
+        <p class="post-signup__text">The lightest way in. Our newsletter covers new projects looking for help, launches and the ways you can get involved.</p>
+        {{> "signup-form" id="post-email" layout="inline" note=true}}
+    </div>
+</aside>
+{{/unless}}

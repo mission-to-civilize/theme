@@ -265,6 +265,8 @@
   --feed-date-col: 220px;   /* the date column in the List feed (from 48em) */
   --card-image-ratio: 16 / 10; /* feature images in the Cards feed */
   --placeholder-mark: 64px; /* logo mark on a Cards-feed post without an image */
+  --feature-ratio-phone: 4 / 3; /* post and page feature images (phones) */
+  --feature-ratio: 16 / 9;  /* post and page feature images (from 48em) */
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }

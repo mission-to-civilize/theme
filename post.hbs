@@ -1,9 +1,31 @@
 {{!< default}}
-{{!-- A single post. Minimal M0 version; built out in M4. --}}
+{{!--
+    A single post (a briefing), as an h-entry: title block and feature
+    image, the editor content on the reading canvas (wide and full cards
+    break out of the column), then the author, tags and the signup form.
+--}}
 {{#post}}
-<article class="{{post_class}}">
-    <h1>{{title}}</h1>
-    <time datetime="{{date format="YYYY-MM-DD"}}">{{date}}</time>
-    {{content}}
+<article class="article {{post_class}} h-entry">
+    {{> "post-header" meta=true}}
+
+    <div class="canvas gh-content e-content">
+        {{content}}
+    </div>
+
+    <footer class="canvas article-footer">
+        <div class="article-footer__inner">
+            <p class="label label--caption">
+                {{#primary_author}}<span class="p-author h-card">By <a class="u-url p-name" href="{{url}}">{{name}}</a></span>{{/primary_author}}
+                {{#match (date updated_at format="YYYYMMDD") "!=" (date published_at format="YYYYMMDD")}}<span aria-hidden="true"> // </span><span class="visually-hidden">, </span>Updated <time class="dt-updated" datetime="{{date updated_at format="YYYY-MM-DD"}}">{{date updated_at format="YYYY.MM.DD"}}</time>{{/match}}
+            </p>
+            {{#if tags}}
+            <ul class="article-footer__tags" role="list" aria-label="Tags">
+                {{#foreach tags}}<li><a class="p-category" href="{{url}}">{{name}}</a></li>{{/foreach}}
+            </ul>
+            {{/if}}
+        </div>
+    </footer>
+
+    {{> "post-signup"}}
 </article>
 {{/post}}

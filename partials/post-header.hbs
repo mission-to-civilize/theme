@@ -1,0 +1,32 @@
+{{!--
+    The title block of a post or page, on the reading canvas: an optional
+    mono meta line (date, reading time, primary tag), the h1 and the
+    excerpt, then the feature image with its caption (the photo credit) on
+    the image. Use inside {{#post}}. The date links to the post itself:
+    the h-entry's permalink (u-url).
+
+    meta  true shows the date line (posts); pages leave it out.
+--}}
+<header class="canvas article-header">
+    {{#if meta}}
+    <p class="label label--caption article-header__meta">
+        <a class="u-url article-header__date" href="{{url}}"><time class="dt-published" datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time></a><span aria-hidden="true"> // </span><span class="visually-hidden">, </span>{{reading_time}}
+        {{#primary_tag}}<span aria-hidden="true"> // </span><span class="visually-hidden">, </span><a class="article-header__tag" href="{{url}}">{{name}}</a>{{/primary_tag}}
+    </p>
+    {{/if}}
+    <h1 class="article-header__title p-name">{{title}}</h1>
+    {{#if custom_excerpt}}<p class="article-header__excerpt p-summary">{{custom_excerpt}}</p>{{/if}}
+</header>
+{{#if feature_image}}
+<figure class="canvas article-figure scheme-dark">
+    <img class="article-figure__image u-featured"
+         srcset="{{img_url feature_image size="s" format="webp"}} 640w,
+                 {{img_url feature_image size="m" format="webp"}} 1000w,
+                 {{img_url feature_image size="l" format="webp"}} 1400w,
+                 {{img_url feature_image size="xl" format="webp"}} 2000w"
+         sizes="(min-width: 87.5em) 1360px, 100vw"
+         src="{{img_url feature_image size="l" format="webp"}}"
+         alt="{{feature_image_alt}}" width="1400" height="788" fetchpriority="high" decoding="async">
+    {{#if feature_image_caption}}<figcaption>{{> "photo-credit" caption=feature_image_caption extra_class="article-figure__credit"}}</figcaption>{{/if}}
+</figure>
+{{/if}}

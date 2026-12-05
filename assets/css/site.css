@@ -2064,6 +2064,172 @@
   .kg-width-full {
     width: 100%;
   }
+
+  /* --- Reading canvas (posts and pages) ------------------------------
+     A grid with a reading column (main, about 68 characters), a wide
+     column (the container) and full bleed. Children sit in main unless
+     they're wide or full: the editor's image widths, the feature image.
+     The measure is in ch, so every canvas sets the body text size: the
+     title block, the content and the footer then share one column. */
+  .canvas {
+    font-size: var(--size-body-lg);
+    --canvas-main: min(var(--measure), 100% - 2 * var(--gutter));
+    --canvas-wide: min(var(--container-max), 100% - 2 * var(--gutter));
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(0, 1fr)
+      [wide-start] minmax(0, calc((var(--canvas-wide) - var(--canvas-main)) / 2))
+      [main-start] var(--canvas-main) [main-end]
+      minmax(0, calc((var(--canvas-wide) - var(--canvas-main)) / 2)) [wide-end]
+      minmax(0, 1fr) [full-end];
+  }
+
+  .canvas > * {
+    grid-column: main;
+  }
+
+  .canvas > .kg-width-wide,
+  .canvas > .article-figure__image {
+    grid-column: wide;
+  }
+
+  .canvas > .kg-width-full {
+    grid-column: full;
+  }
+
+  /* --- Post and page title block --------------------------------------- */
+  .article-header {
+    padding-block: var(--space-5) var(--space-4);
+  }
+
+  .article-header__meta {
+    margin-bottom: var(--space-2-5);
+  }
+
+  .article-header__date,
+  .article-header__tag {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline-width);
+    text-underline-offset: 0.3em;
+  }
+
+  .article-header__title {
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: var(--leading-heading);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: break-word;
+  }
+
+  .article-header__excerpt {
+    margin-top: var(--space-3);
+    font-size: var(--size-intro);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  /* The feature image, cropped to one shape so nothing shifts as it
+     loads (templates can't read an image's size). Its credit sits on the
+     image, like every photo credit. */
+  .article-figure {
+    position: relative;
+    margin-bottom: var(--space-5);
+  }
+
+  .article-figure__image {
+    width: 100%;
+    aspect-ratio: var(--feature-ratio-phone);
+    object-fit: cover;
+  }
+
+  .article-figure figcaption {
+    grid-column: wide;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    margin: var(--space-1-5);
+  }
+
+  @media (min-width: 48em) {
+    .article-header {
+      padding-block: var(--space-6) var(--space-5);
+    }
+
+    .article-figure__image {
+      aspect-ratio: var(--feature-ratio);
+    }
+
+    .article-header__excerpt {
+      font-size: var(--size-lead);
+    }
+  }
+
+  /* --- Post footer: author, updated date, tags ------------------------- */
+  .article-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1-5) var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-2);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .article-footer__inner a {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline-width);
+    text-underline-offset: 0.3em;
+  }
+
+  .article-footer__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .article-footer__tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    padding-inline: var(--space-1-5);
+    border: var(--hairline-width) solid var(--input-border);
+    font-family: var(--font-mono);
+    font-size: var(--size-caption);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  /* --- "Get the briefing" after a post ------------------------------- */
+  .post-signup {
+    padding-block: var(--space-6) var(--section-pad);
+  }
+
+  .post-signup__inner {
+    padding-top: var(--space-4);
+  }
+
+  .post-signup__title {
+    margin-block: var(--space-2) var(--space-1-5);
+    font-family: var(--font-display);
+    font-size: var(--size-row-title);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .post-signup__text {
+    margin-bottom: var(--space-3);
+    font-size: var(--size-body);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
 }
 
 /* ------------------------------------------------------------------ */
