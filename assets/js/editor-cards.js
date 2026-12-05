@@ -16,8 +16,10 @@
  * Without this script every answer simply shows.
  *
  * Ghost always writes the question as an h4. So the page outline doesn't
- * skip levels (toggles often follow an h2), the question takes the level
- * below the nearest heading before its card.
+ * skip levels (toggles often follow an h2), the question becomes the
+ * heading level below the nearest heading before its card. The element is
+ * swapped for the right one (aria-level on an h1–h6 isn't honoured
+ * everywhere).
  */
 
 /**
@@ -41,17 +43,23 @@ const toggleLevel = (card) => {
 
 for (const [i, card] of document.querySelectorAll('.kg-toggle-card').entries()) {
     const button = card.querySelector('.kg-toggle-card-icon');
-    const heading = card.querySelector('.kg-toggle-heading-text');
+    let heading = card.querySelector('.kg-toggle-heading-text');
     const content = card.querySelector('.kg-toggle-content');
     if (!(button instanceof HTMLButtonElement) || !(card instanceof HTMLElement) || !heading || !content) {
         continue;
     }
 
-    heading.id ||= `toggle-${i + 1}-title`;
     const level = toggleLevel(card);
-    if (level !== 4) {
-        heading.setAttribute('aria-level', String(level));
+    if (heading.tagName !== `H${level}`) {
+        const swap = document.createElement(`h${level}`);
+        for (const { name, value } of heading.attributes) {
+            swap.setAttribute(name, value);
+        }
+        swap.append(...heading.childNodes);
+        heading.replaceWith(swap);
+        heading = swap;
     }
+    heading.id ||= `toggle-${i + 1}-title`;
     content.id ||= `toggle-${i + 1}-content`;
     button.removeAttribute('aria-label');
     button.setAttribute('aria-labelledby', heading.id);
