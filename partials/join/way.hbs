@@ -8,7 +8,7 @@
     title  The h2.
     text   Paragraph.
     gets   "You get" readout.
-    takes  "It takes" readout.
+    takes  "It takes" readout. Leave out both to drop the readouts.
 
     {{#> "join/way" label="02 / Chat" title="Say hello" text="…" gets="…" takes="…"}}
         {{> "button" …}}
@@ -21,10 +21,12 @@
     </div>
     <div class="way__body">
         <p class="way__text">{{text}}</p>
+        {{#if gets}}
         <dl class="facts">
             {{> "readout" label="You get" value=gets}}
             {{> "readout" label="It takes" value=takes}}
         </dl>
+        {{/if}}
     </div>
     <div class="way__actions">{{> @partial-block}}</div>
 </li>
