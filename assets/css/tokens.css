@@ -253,7 +253,6 @@
   --field-height: 56px;     /* email field and the button beside it */
   --field-border-width: 1px; /* 2px (--rule-heavy) inside the signal band */
   --field-min: 180px;       /* narrowest email field before its button wraps */
-  --option-min: 300px;      /* narrowest boarding column before they wrap */
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */

@@ -652,10 +652,18 @@
 
   /* --- Newsletter signup (Ghost members form) ----------------------
      Ghost adds .loading, .success or .error to the form. */
-  .signup {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+  /* Spacing by margins, not gap: the empty status box must add no space,
+     so the button's bottom edge is the form's bottom edge. */
+  .signup__label {
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .signup__loading,
+  .signup__success,
+  .signup__error,
+  .signup__note {
+    margin-top: var(--space-1);
   }
 
   .signup__row {
@@ -1534,19 +1542,23 @@
   }
 
   /* --- 06 Boarding ------------------------------------------------
-     Three columns under heavy rules (auto-fit, so they stack on phones).
-     Each column's actions sit at its bottom so the buttons line up. */
+     One column, then three side by side from 60em (never 2 + 1).
+     Each column is a subgrid over five shared rows (label, title, text,
+     actions, link), so the columns are the same height and every form and
+     button ends on the same line; the governance link sits below it. */
   .options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--option-min), 100%), 1fr));
     column-gap: var(--space-5);
     row-gap: var(--space-4-5);
     margin-top: var(--space-5);
   }
 
   .option {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
     padding-top: var(--space-4);
     border-top: var(--rule-heavy) solid var(--text);
   }
@@ -1573,11 +1585,21 @@
   }
 
   .option__actions {
+    align-self: end;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-1-5) var(--space-2-5);
-    margin-top: auto;
+  }
+
+  /* Buttons as tall as the email field, so all three share both edges. */
+  .option__actions .button {
+    min-height: var(--field-height);
+  }
+
+  .option__link {
+    justify-self: start;
+    margin-top: var(--space-1);
   }
 
   .option__actions > .signup {
@@ -1586,6 +1608,7 @@
 
   @media (min-width: 60em) {
     .options {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       row-gap: 0;
       margin-top: var(--space-6);
     }

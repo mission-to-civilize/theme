@@ -1,7 +1,12 @@
 {{!--
     One way aboard in the homepage's 06 Boarding section (an <li> inside
     <ul class="options">): mono label, display heading, paragraph, then the
-    block's content (a form or buttons) pinned to the bottom of the column.
+    block's content (a form or a button). The columns share rows, so every
+    column's form or button lines up along the same bottom edge.
+
+    link_href   Optional secondary text link, below that edge. (Not "link":
+                that name would call Ghost's {{link}} helper.)
+    link_label  Its text.
 
     {{#> "boarding-option" label="02 / Chat" title="Say hello" text="Join our Discord server…"}}
         {{> "button" …}}
@@ -12,4 +17,5 @@
     <h3 class="option__title">{{title}}</h3>
     <p class="option__text">{{text}}</p>
     <div class="option__actions">{{> @partial-block}}</div>
+    {{#if link_href}}<a class="text-link option__link" href="{{link_href}}">{{link_label}}</a>{{/if}}
 </li>
