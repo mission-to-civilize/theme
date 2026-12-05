@@ -1,6 +1,9 @@
 // @ts-check
 /**
- * Toggle cards from the editor (FAQ rows).
+ * Accessibility for editor cards whose markup Ghost writes (posts and
+ * pages only; loaded from default.hbs).
+ *
+ * Toggle cards (FAQ rows).
  *
  * Ghost's own toggle script and CSS are off (card_assets.exclude in
  * package.json) because they leave screen reader users behind: the button

@@ -2541,7 +2541,7 @@
   }
   /* --- Editor cards: toggle ---------------------------------------------
      A FAQ row, like /join's (shared type above). Ghost's toggle CSS and
-     script are off; assets/js/toggles.js opens and closes them. The button
+     script are off; assets/js/editor-cards.js opens and closes them. The button
      stretches over the whole question row, so the row is the target. */
   .gh-content .kg-toggle-card {
     border-top: var(--hairline-width) solid var(--hairline);
