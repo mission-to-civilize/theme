@@ -1,0 +1,20 @@
+{{!--
+    /join Becoming Crew: how to join the Crew (capital C, the voting
+    members in CREW.md). The page's contrasting band, like the homepage's
+    launch sequence. Copy from join.html; the governance link hides while
+    governance_url is empty.
+--}}
+<section class="band-inverse" id="becoming-crew" aria-labelledby="crew-title">
+    <div class="section container">
+        {{> "section-heading" label="Becoming Crew" title="Want a vote?" id="crew-title" intro="Everyone in the crew can propose ideas, join discussions and object to decisions. The Crew, capital C, are our voting members: contributors who've chosen to take part in governance. They vote on changes to how the collective is run and on who joins the core team."}}
+        <ol class="steps" role="list">
+            {{#> "step" label="Step 1" title="Contribute"}}Code, design, docs, issue triage, reviews, moderating chat, organizing events and mentoring all count.{{/"step"}}
+            {{#> "step" label="Step 2" title="Open a pull request"}}Add yourself to <code>CREW.md</code> and link a contribution or two.{{/"step"}}
+            {{#> "step" label="Step 3" title="Get an approval"}}Any Crew member or maintainer approves it. It's merged after 7 days with no objection.{{/"step"}}
+        </ol>
+        <div class="crew-roll">
+            <p class="crew-roll__text">Each January's roll call keeps the list current. You can step back to Alumni anytime.</p>
+            {{#if @custom.governance_url}}<a class="text-link" href="{{@custom.governance_url}}">Read the governance doc<span class="button__arrow" aria-hidden="true">&nbsp;→</span></a>{{/if}}
+        </div>
+    </div>
+</section>

@@ -101,6 +101,12 @@
     color: var(--accent-text);
   }
 
+  /* Inline code (file names like CREW.md, and editor content). */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
   :focus-visible {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-width);
@@ -1781,6 +1787,31 @@
 
     .way__text {
       font-size: var(--size-body-lg);
+    }
+  }
+
+  /* --- /join Becoming Crew: the roll-call line under the steps ------- */
+  .crew-roll {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .crew-roll__text {
+    font-size: var(--size-body-sm);
+    line-height: var(--leading-snug);
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 60em) {
+    .crew-roll {
+      margin-top: var(--space-4-5);
+      padding-top: var(--space-3);
     }
   }
 }
