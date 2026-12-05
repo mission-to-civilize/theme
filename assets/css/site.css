@@ -1642,7 +1642,7 @@
     }
   }
 
-  /* --- Page hero (/join) --------------------------------------------
+  /* --- Page hero (/join, archives, pages, errors) -------------
      Follows the page theme (unlike the homepage's dark stage). */
   .page-hero__inner {
     padding-block: var(--space-2-5) var(--space-6-5);
