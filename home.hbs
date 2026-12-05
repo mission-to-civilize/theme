@@ -6,7 +6,7 @@
 --}}
 {{#get "pages" filter="slug:home" limit="1"}}
     {{#foreach pages}}
-        {{> "home/hero" title=title excerpt=custom_excerpt photo=feature_image photo_alt=feature_image_alt}}
+        {{> "home/hero" title=title excerpt=custom_excerpt photo=feature_image photo_alt=feature_image_alt photo_caption=feature_image_caption}}
     {{/foreach}}
 {{else}}
     {{> "home/hero"}}

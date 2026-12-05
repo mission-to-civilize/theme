@@ -790,10 +790,6 @@
   }
 
   .hero__destination,
-  .hero__tag {
-    display: none;
-  }
-
   .hero__body {
     display: flex;
     flex-direction: column;
@@ -809,8 +805,7 @@
     width: 100%;
   }
 
-  .hero__caption,
-  .hero__tag {
+  .hero__caption {
     font-family: var(--font-mono);
     font-size: var(--size-micro);
     line-height: var(--leading-caption);
@@ -823,6 +818,14 @@
     position: absolute;
     left: var(--gutter);
     bottom: 14%;
+  }
+
+  /* The photo credit: over the image's top corner on phones, just above
+     the image from 60em (where the design had its altitude tag). */
+  .hero__credit {
+    position: absolute;
+    top: var(--space-1-5);
+    right: var(--gutter);
   }
 
   .hero__text {
@@ -901,11 +904,13 @@
       bottom: 6%;
     }
 
-    .hero__tag {
-      display: block;
-      position: absolute;
+    /* Above the image it's on the dark ground, so no chip: the text
+       lines up with the image's right edge. */
+    .hero__credit {
       top: calc(-1 * var(--space-3));
       right: 0;
+      padding: 0;
+      background: none;
     }
 
     .hero__eyebrow {

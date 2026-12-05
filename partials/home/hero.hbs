@@ -11,6 +11,10 @@
     photo      The page feature image (responsive via img_url). Not "image":
                gscan reserves that name.
     photo_alt  The feature image's alt text.
+    photo_caption  The feature image's caption: the photo credit, shown on
+               the image (owner's decision, 2026-12-05: it replaces the
+               design's "[ Altitude: 0 m ]" tag). The theme's own image
+               carries its Unsplash credit here.
 
     The status line comes from the status_text setting. The image is the
     page's LCP element, so it loads eagerly with high priority.
@@ -54,7 +58,11 @@
                      fetchpriority="high" decoding="async">
                 {{/if}}
                 <figcaption class="hero__caption">Fig. 01<br>Crew member, ground ops</figcaption>
-                <p class="hero__tag">[ Altitude: 0 m — staying right here ]</p>
+                {{#if photo}}
+                    {{#if photo_caption}}{{> "photo-credit" caption=photo_caption extra_class="hero__credit"}}{{/if}}
+                {{else}}
+                    {{> "photo-credit" name="Adam Miller" profile="https://unsplash.com/@adamthehooligan?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" photo_url="https://unsplash.com/photos/astronaut-with-white-background-dBaz0xhCkPY?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" extra_class="hero__credit"}}
+                {{/if}}
             </figure>
         </div>
     </div>

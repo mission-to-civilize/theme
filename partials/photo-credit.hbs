@@ -4,5 +4,8 @@
 
       name        Photographer's name.
       profile     Photographer's Unsplash profile URL.
-      photo_url   The photo's Unsplash page. --}}
-<p class="photo-credit">Photo by <a href="{{profile}}">{{name}}</a> on <a href="{{photo_url}}">Unsplash</a></p>
+      photo_url   The photo's Unsplash page.
+      caption     Instead of the three above: a ready-made credit (HTML),
+                  such as a Ghost feature image caption.
+      extra_class An extra class for placement. --}}
+<p class="photo-credit{{#if extra_class}} {{extra_class}}{{/if}}">{{#if caption}}{{{caption}}}{{else}}Photo by <a href="{{profile}}">{{name}}</a> on <a href="{{photo_url}}">Unsplash</a>{{/if}}</p>
