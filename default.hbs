@@ -33,6 +33,7 @@
     {{> "footer"}}
 
     <script type="module" src="{{asset "js/menu.js"}}"></script>
+    {{#is "post, page"}}<script type="module" src="{{asset "js/toggles.js"}}"></script>{{/is}}
     {{ghost_foot}}
 </body>
 </html>
