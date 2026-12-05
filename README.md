@@ -14,8 +14,8 @@ Writing posts and building pages in Ghost Admin is covered in the **[content gui
 You need [Docker](https://www.docker.com/) and [Node.js](https://nodejs.org/) (the current LTS).
 
 ```sh
-git clone <this repository's URL> ghost-theme
-cd ghost-theme
+git clone https://github.com/mission-to-civilize/theme.git
+cd theme
 npm install          # installs gscan, the theme checker (the only dependency)
 npm run ghost:up     # starts Ghost 6 at http://localhost:2368 with this folder as a theme
 ```
