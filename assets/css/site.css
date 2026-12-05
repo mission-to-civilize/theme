@@ -1953,6 +1953,58 @@
     }
   }
 
+  /* Cards: a grid joined by hairlines. Each card draws its own border and
+     overlaps its neighbour by 1px, so an unfilled last row leaves no
+     grey gap (unlike the background-gap grid of the crew cards). */
+  .post-feed--cards {
+    display: grid;
+    padding: 0 var(--hairline-width) var(--hairline-width) 0;
+  }
+
+  .post-feed--cards .post-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0 calc(-1 * var(--hairline-width)) calc(-1 * var(--hairline-width)) 0;
+    border: var(--hairline-width) solid var(--hairline);
+  }
+
+  .post-card__image,
+  .post-card__placeholder {
+    width: 100%;
+    aspect-ratio: var(--card-image-ratio);
+    object-fit: cover;
+  }
+
+  /* No feature image: the same shape, with the logo mark in the
+     decorative wordmark colour, so every row lines up. */
+  .post-card__placeholder {
+    --logo-mark: var(--placeholder-mark);
+    display: grid;
+    place-items: center;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    color: var(--wordmark);
+  }
+
+  .post-feed--cards .post-card__body {
+    padding: var(--space-3);
+  }
+
+  @media (min-width: 40em) {
+    .post-feed--cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60em) {
+    .post-feed--cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .post-feed--cards .post-card__body {
+      padding: var(--space-4);
+    }
+  }
+
   /* --- Pagination ---------------------------------------------------
      Phones: the count, then each button full width. From 48em: newer,
      count and older in one row. */

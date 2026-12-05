@@ -263,6 +263,8 @@
   --faq-head-basis: 320px;  /* /join FAQ: starting column widths */
   --faq-content-basis: 560px;
   --feed-date-col: 220px;   /* the date column in the List feed (from 48em) */
+  --card-image-ratio: 16 / 10; /* feature images in the Cards feed */
+  --placeholder-mark: 64px; /* logo mark on a Cards-feed post without an image */
   --hero-image-max: 680px;  /* hero image at desktop widths */
   --hero-figure-basis: 460px; /* hero image column's starting width */
 }

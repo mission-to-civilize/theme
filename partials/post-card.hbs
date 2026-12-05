@@ -2,9 +2,23 @@
     One post in a feed (inside {{#foreach posts}}), as an h-entry: mono
     date and reading time, the title (its link covers the whole card),
     and the excerpt. The post_feed_style setting picks the look: "List"
-    (rows under hairlines) or "Cards" (a grid; adds the feature image).
+    (rows under hairlines) or "Cards" (a grid; adds the feature image,
+    cropped to one shape so the cards line up, or a decorative panel with
+    the logo mark when a post has none). The first card's image is usually
+    the page's largest paint, so it loads eagerly with high priority.
 --}}
 <article class="post-card h-entry">
+    {{#match @custom.post_feed_style "Cards"}}{{#if feature_image}}
+    <img class="post-card__image u-featured"
+         srcset="{{img_url feature_image size="xs" format="webp"}} 320w,
+                 {{img_url feature_image size="s" format="webp"}} 640w,
+                 {{img_url feature_image size="m" format="webp"}} 1000w"
+         sizes="(min-width: 60em) 30vw, (min-width: 40em) 50vw, 100vw"
+         src="{{img_url feature_image size="s" format="webp"}}"
+         alt="{{feature_image_alt}}" width="1000" height="625" {{#if @first}}fetchpriority="high"{{else}}loading="lazy"{{/if}} decoding="async">
+    {{else}}
+    <div class="post-card__placeholder" aria-hidden="true">{{> "logo"}}</div>
+    {{/if}}{{/match}}
     <div class="post-card__body">
         <p class="label label--caption post-card__meta"><time class="dt-published" datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time><span aria-hidden="true"> // </span><span class="visually-hidden">, </span>{{reading_time}}</p>
         <h2 class="post-card__title p-name"><a class="post-card__link u-url" href="{{url}}">{{title}}</a></h2>
