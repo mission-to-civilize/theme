@@ -6,13 +6,14 @@
     eyebrow   Mono label above the title ("// Get involved").
     title     The h1.
     lead      Optional intro paragraph.
-    start, status, end   Optional telemetry line (see telemetry-line).
+    start, status, end, state   Optional telemetry line (see
+                                telemetry-line).
 
     {{> "page-hero" eyebrow="// Get involved" title=title lead=custom_excerpt}}
 --}}
 <section class="page-hero" aria-labelledby="page-title">
     <div class="container page-hero__inner">
-        {{#if start}}{{> "telemetry-line" start=start status=status end=end extra_class="page-hero__telemetry"}}{{/if}}
+        {{#if start}}{{> "telemetry-line" start=start status=status end=end state=state extra_class="page-hero__telemetry"}}{{/if}}
         {{#if eyebrow}}<p class="label label--accent page-hero__eyebrow">{{eyebrow}}</p>{{/if}}
         <h1 class="page-hero__title" id="page-title">{{title}}</h1>
         {{#if lead}}<p class="page-hero__lead">{{lead}}</p>{{/if}}

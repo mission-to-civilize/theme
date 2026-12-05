@@ -6,6 +6,8 @@
     start           Left readout ("MTC // Ground control").
     status          Status text (may come from a setting).
     status_default  Text to use when status is empty.
+    state           The status dot: "active" (default), "pending" or
+                    "proposed" (see status-label).
     end             Right readout ("Destination: The internet").
     extra_class     An extra class for spacing in its context.
 
@@ -13,6 +15,6 @@
 --}}
 <div class="telemetry-line{{#if extra_class}} {{extra_class}}{{/if}}">
     <span>{{start}}</span>
-    {{> "status-label" text=status default=status_default}}
+    {{> "status-label" text=status default=status_default state=state}}
     <span class="telemetry-line__end">{{end}}</span>
 </div>
