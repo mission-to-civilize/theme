@@ -601,8 +601,8 @@
 
   .button--signal,
   .button--signal:hover,
-  .gh-content .kg-btn,
-  .gh-content .kg-btn:hover {
+  .gh-content .kg-btn-accent,
+  .gh-content .kg-btn-accent:hover {
     background: var(--accent-fill);
     color: var(--on-accent);
   }
@@ -2400,7 +2400,11 @@
     display: flex;
   }
 
-  .gh-content .kg-align-center {
+  .gh-content .kg-button-card.kg-align-left {
+    justify-content: flex-start;
+  }
+
+  .gh-content .kg-button-card.kg-align-center {
     justify-content: center;
   }
 
@@ -2425,7 +2429,28 @@
     flex: none;
   }
 
-  /* Bookmark: a hairline panel; the whole panel is the link. */
+  .gh-content .kg-callout-text {
+    min-width: 0;
+  }
+
+  /* The editor's colour choice: every neutral colour is the plain
+     hairline; the accent colour gives the panel an accent edge. */
+  .gh-content :is(.kg-callout-card-grey, .kg-callout-card-white,
+    .kg-callout-card-blue, .kg-callout-card-green, .kg-callout-card-yellow,
+    .kg-callout-card-red, .kg-callout-card-pink, .kg-callout-card-purple) {
+    border-color: var(--hairline);
+  }
+
+  .gh-content .kg-callout-card-accent {
+    border-color: var(--accent-text);
+  }
+
+  /* Bookmark: a hairline panel; the whole panel is the link. It sits
+     side by side when the card itself is wide enough, wherever it is. */
+  .gh-content .kg-bookmark-card {
+    container-type: inline-size;
+  }
+
   .gh-content .kg-bookmark-container {
     display: flex;
     flex-direction: column-reverse;
@@ -2493,7 +2518,7 @@
     object-fit: cover;
   }
 
-  @media (min-width: 40em) {
+  @container (min-width: 32em) {
     .gh-content .kg-bookmark-container {
       flex-direction: row;
     }
