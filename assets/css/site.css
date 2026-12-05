@@ -2683,7 +2683,7 @@
      section heading's type, the button is the brand button. The editor's
      colour pickers write inline colours that can't follow light and dark
      mode and can fail contrast, so brand roles replace them (!important
-     is the only way past an inline style). The "accent" background is the
+     is the only way past an inline style; owner's decision, 2026-12-05). The "accent" background is the
      signal band; a background image gets the dark scheme (tokens.css)
      under a scrim; the split layout sets the image beside the text. */
   .gh-content :is(.kg-header-card, .kg-signup-card) {
