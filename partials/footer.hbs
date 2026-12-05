@@ -11,7 +11,8 @@
     The GitHub org link is rel="me" (a profile the org controls); Discord
     isn't, since an invite isn't a profile.
 
-    [GitHub] and [Discord] are placeholder labels from the design.
+    The design's placeholder labels [GitHub] and [Discord] are final as
+    "GitHub" and "Discord" (owner's decision, 2026-12-05).
 --}}
 <footer class="site-footer h-card">
     <div class="container">
@@ -29,10 +30,10 @@
                      marks strip whitespace so the list is truly empty. --}}
                 <ul class="footer-nav" role="list">
                     {{~#if @custom.github_org_url~}}
-                    <li><a class="footer-nav__link" href="{{@custom.github_org_url}}" rel="me">[GitHub]</a></li>
+                    <li><a class="footer-nav__link" href="{{@custom.github_org_url}}" rel="me">GitHub</a></li>
                     {{~/if~}}
                     {{~#if @custom.discord_invite_url~}}
-                    <li><a class="footer-nav__link" href="{{@custom.discord_invite_url}}">[Discord]</a></li>
+                    <li><a class="footer-nav__link" href="{{@custom.discord_invite_url}}">Discord</a></li>
                     {{~/if~}}
                 </ul>
             </nav>
