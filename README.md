@@ -142,6 +142,7 @@ Choices the site owner made where the guidelines left room. The code comments at
 
 **Content and copy**
 - The homepage hero's main button jumps to the page's own signup (`#join`); the header button uses `cta_url`.
+- The design's "// No rocket required" line above the homepage heading is removed. The hero keeps the room it took, so the spacing is unchanged.
 - The footer links read "GitHub" and "Discord".
 - The organization's `h-card` leaves out `u-logo` for now.
 

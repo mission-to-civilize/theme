@@ -18,6 +18,10 @@
                design's "[ Altitude: 0 m ]" tag). The theme's own image
                carries its Unsplash credit here.
 
+    The design's "// No rocket required" line above the heading is left
+    out (owner's decision, 2026-12-05); the text block's top padding keeps
+    the room it took.
+
     The status line comes from the status_text setting. The image is the
     page's LCP element, so it loads eagerly with high priority.
 --}}
@@ -27,7 +31,6 @@
 
         <div class="hero__body">
             <div class="hero__text">
-                <p class="label label--accent hero__eyebrow">// No rocket required</p>
                 <h1 class="hero__title" id="hero-title">{{#if title}}{{title}}{{else}}Put good things into the world.{{/if}}</h1>
                 <p class="hero__lead">{{#if excerpt}}{{excerpt}}{{else}}Mission to Civilize is a home for motivated developers, designers and product managers — and anyone else — who want to use technology to make things that genuinely help people.{{/if}}</p>
                 <div class="button-row hero__actions">
