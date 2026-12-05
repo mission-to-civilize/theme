@@ -243,12 +243,17 @@
   --section-pad-lead: 80px; /* larger top padding for open sections (phones); 140px from 60em */
   --width-statement: 1180px; /* mission statement heading */
   --width-heading: 900px;   /* long section headings */
+  --heading-basis: 560px;   /* a heading's starting width beside its intro (06 Boarding) */
   --step-min: 240px;        /* narrowest step column before steps wrap */
   --scale-dot: 9px;         /* the dot on the mission-scale line */
   --photo-phone-height: 340px; /* the flight-rules photo band on phones */
   --photo-min-height: 520px;   /* the flight-rules photo from 60em */
   --photo-basis: 380px;     /* the flight-rules photo column's starting width */
   --rule-number: 36px;      /* the R.01 column (phones) */
+  --field-height: 56px;     /* email field and the button beside it */
+  --field-border-width: 1px; /* 2px (--rule-heavy) inside the signal band */
+  --field-min: 180px;       /* narrowest email field before its button wraps */
+  --option-min: 300px;      /* narrowest boarding column before they wrap */
   --measure: 68ch;          /* reading column for posts and pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */

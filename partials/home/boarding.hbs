@@ -1,0 +1,21 @@
+{{!-- 06 Boarding: the full-bleed signal band with the three ways aboard.
+      Copy from home.html; the Crew sentence stays exactly as written
+      (BRIEF.md 3). Buttons for unset link settings are hidden, but their
+      columns stay: the text still tells people where to find us. --}}
+<section class="band-signal" id="join" aria-labelledby="boarding-title">
+    <div class="section container">
+        {{> "section-heading" label="06 — Boarding" title="Suit up." line2="Ship something good." id="boarding-title" size="boarding" intro="Three ways aboard, all free. Start wherever you're comfortable. You can do one, two or all three."}}
+        <ul class="options" role="list">
+            {{#> "boarding-option" label="01 / Email" title="Get the briefing" text="An email newsletter with new projects looking for help, launches and ways to get involved. Unsubscribe anytime. We never sell or share your address."}}
+                {{> "signup-form" id="home-email" layout="inline" button="on-signal"}}
+            {{/"boarding-option"}}
+            {{#> "boarding-option" label="02 / Chat" title="Say hello" text="Join our Discord server to meet people, ask questions and find a project that needs your skills. You'll pick your role and read the code of conduct on the way in."}}
+                {{> "button" label="Join the Discord" href=@custom.discord_invite_url style="on-signal" arrow=true}}
+            {{/"boarding-option"}}
+            {{#> "boarding-option" label="03 / Code & design" title="Start contributing" text="Every project lives on GitHub in the open. Pick up an issue, or propose your own project in GitHub Discussions. Once you've contributed, you can join the Crew, our voting members, and help steer the collective."}}
+                {{> "button" label="Browse on GitHub" href=@custom.github_issues_url style="on-signal" arrow=true}}
+                {{#if @custom.governance_url}}<a class="text-link" href="{{@custom.governance_url}}">How governance works</a>{{/if}}
+            {{/"boarding-option"}}
+        </ul>
+    </div>
+</section>

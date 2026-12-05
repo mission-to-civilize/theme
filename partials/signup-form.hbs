@@ -1,0 +1,31 @@
+{{!--
+    Newsletter signup: Ghost's members form for a free signup. Ghost (via
+    Portal's script) sends the confirmation email and adds a loading,
+    success or error class to the form; the CSS shows the matching message.
+    Used on the homepage (06 Boarding) and on /join.
+
+    id      Unique id for the email input. Required: one form per page, but
+            each page needs its own id.
+    layout  "inline": the field and button share a row when there's room.
+            Default: stacked, full width.
+    button  Button style: "signal" (default) or "on-signal" inside the
+            orange band.
+    note    true shows the privacy note under the form. (On the homepage
+            the same promise is already in the column's paragraph.)
+
+    {{> "signup-form" id="home-email" layout="inline" button="on-signal"}}
+--}}
+<form class="signup{{#if layout}} signup--{{layout}}{{/if}}" data-members-form="signup">
+    <label class="label label--caption signup__label" for="{{id}}">Your email</label>
+    <div class="signup__row">
+        <input class="field signup__field" id="{{id}}" type="email" name="email" autocomplete="email" placeholder="you@example.com" required data-members-email>
+        <button class="button button--{{#if button}}{{button}}{{else}}signal{{/if}} signup__button" type="submit">Subscribe<span class="button__arrow" aria-hidden="true">→</span></button>
+    </div>
+    {{!-- Always in the page so screen readers announce what's shown in it. --}}
+    <div class="signup__status" role="status">
+        <p class="signup__loading">Sending…</p>
+        <p class="signup__success">Almost there. Check your inbox for a link to confirm your subscription.</p>
+    </div>
+    <p class="signup__error" role="alert" data-members-error></p>
+    {{#if note}}<p class="signup__note">Unsubscribe anytime. We never sell or share your address.</p>{{/if}}
+</form>

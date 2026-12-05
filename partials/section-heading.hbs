@@ -8,10 +8,11 @@
            ("From idea" / "to impact.").
     id     Optional id for the h2 (for aria-labelledby on the section).
     intro  Optional paragraph.
+    size   Optional: "boarding" for the larger 06 Boarding title.
 
     {{> "section-heading" label="02 — Launch sequence" title="From idea" line2="to impact." id="sequence-title" intro="…"}}
 --}}
-<div class="section-heading{{#if intro}} section-heading--split{{/if}}">
+<div class="section-heading{{#if intro}} section-heading--split{{/if}}{{#if size}} section-heading--{{size}}{{/if}}">
     <div class="section-heading__main">
         <p class="label label--accent section-heading__label">{{label}}</p>
         <h2 class="section-heading__title"{{#if id}} id="{{id}}"{{/if}}>{{title}}{{#if line2}}<br>{{line2}}{{/if}}</h2>

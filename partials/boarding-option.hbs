@@ -1,0 +1,15 @@
+{{!--
+    One way aboard in the homepage's 06 Boarding section (an <li> inside
+    <ul class="options">): mono label, display heading, paragraph, then the
+    block's content (a form or buttons) pinned to the bottom of the column.
+
+    {{#> "boarding-option" label="02 / Chat" title="Say hello" text="Join our Discord server…"}}
+        {{> "button" …}}
+    {{/"boarding-option"}}
+--}}
+<li class="option">
+    <p class="label label--caption option__label">{{label}}</p>
+    <h3 class="option__title">{{title}}</h3>
+    <p class="option__text">{{text}}</p>
+    <div class="option__actions">{{> @partial-block}}</div>
+</li>

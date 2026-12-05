@@ -451,6 +451,8 @@
     --hairline: var(--on-accent);
     --input-border: var(--on-accent);
     --focus: var(--on-accent);
+    --placeholder: var(--on-accent-secondary);
+    --field-border-width: var(--rule-heavy);
     background: var(--accent-fill);
     color: var(--text);
   }
@@ -579,6 +581,103 @@
     width: 100%;
   }
 
+  /* --- Mono text link (secondary actions beside a button) ---------- */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    font-family: var(--font-mono);
+    font-size: var(--size-caption);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline-width);
+    text-underline-offset: 0.5em;
+  }
+
+  /* --- Form field -------------------------------------------------- */
+  .field {
+    width: 100%;
+    min-height: var(--field-height);
+    padding: 0 var(--space-2);
+    border: var(--field-border-width) solid var(--input-border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--size-body);
+  }
+
+  .field::placeholder {
+    color: var(--placeholder, var(--text-secondary));
+    opacity: 1;
+  }
+
+  /* --- Newsletter signup (Ghost members form) ----------------------
+     Ghost adds .loading, .success or .error to the form. */
+  .signup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .signup__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .signup--inline .signup__row {
+    flex-flow: row wrap;
+  }
+
+  /* The field takes the row's spare room; when the button wraps to its
+     own row it grows to full width, as on phones. */
+  .signup--inline .signup__field {
+    flex: 999 1 var(--field-min);
+    min-width: 0;
+  }
+
+  .signup--inline .signup__button {
+    flex: 1 0 auto;
+  }
+
+  .signup__button {
+    min-height: var(--field-height);
+    cursor: pointer;
+  }
+
+  .signup.loading .signup__button {
+    cursor: progress;
+  }
+
+  .signup__loading,
+  .signup__success,
+  .signup__error:empty {
+    display: none;
+  }
+
+  .signup.loading .signup__loading,
+  .signup.success .signup__success {
+    display: block;
+  }
+
+  .signup__status,
+  .signup__error,
+  .signup__note {
+    font-size: var(--size-small);
+    line-height: var(--leading-snug);
+  }
+
+  .signup__success,
+  .signup__error {
+    font-weight: var(--weight-medium);
+  }
+
+  .signup__note {
+    color: var(--text-secondary);
+  }
+
   /* --- Button row: stacked full width on phones, a row from 40em --- */
   .button-row {
     display: flex;
@@ -631,6 +730,33 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: var(--space-3);
+    }
+  }
+
+  .section-heading--boarding .section-heading__title {
+    font-size: var(--size-boarding);
+    line-height: var(--leading-display);
+  }
+
+  .section-heading--boarding .section-heading__intro {
+    font-size: var(--size-body-lg);
+    line-height: var(--leading-lead);
+  }
+
+  /* The title takes the room it needs and wraps; the intro keeps its
+     width beside it, aligned to the title's last line. */
+  @media (min-width: 60em) {
+    .section-heading--boarding {
+      column-gap: var(--space-5-5);
+    }
+
+    .section-heading--boarding .section-heading__main {
+      flex: 1 1 var(--heading-basis);
+      min-width: 0;
+    }
+
+    .section-heading--boarding .section-heading__intro {
+      flex: 0 1 var(--width-intro);
     }
   }
 }
@@ -1362,6 +1488,68 @@
     .rule__text {
       font-size: var(--size-body);
       line-height: var(--leading-body);
+    }
+  }
+
+  /* --- 06 Boarding ------------------------------------------------
+     Three columns under heavy rules (auto-fit, so they stack on phones).
+     Each column's actions sit at its bottom so the buttons line up. */
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--option-min), 100%), 1fr));
+    column-gap: var(--space-5);
+    row-gap: var(--space-4-5);
+    margin-top: var(--space-5);
+  }
+
+  .option {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--space-4);
+    border-top: var(--rule-heavy) solid var(--text);
+  }
+
+  .option__label {
+    margin-bottom: var(--space-2-5);
+  }
+
+  .option__title {
+    margin-bottom: var(--space-1-5);
+    font-family: var(--font-display);
+    font-size: var(--size-card-title);
+    font-stretch: 125%;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-card);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .option__text {
+    margin-bottom: var(--space-3);
+    font-size: var(--size-body);
+    line-height: var(--leading-lead);
+  }
+
+  .option__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1-5) var(--space-2-5);
+    margin-top: auto;
+  }
+
+  .option__actions > .signup {
+    flex: 1 1 100%;
+  }
+
+  @media (min-width: 60em) {
+    .options {
+      row-gap: 0;
+      margin-top: var(--space-6);
+    }
+
+    .option {
+      padding: var(--space-4) var(--space-4) var(--space-4) 0;
     }
   }
 }
