@@ -17,4 +17,4 @@ jobs:
           api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
           api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
           theme-name: mission-to-civilize
-          exclude: "docs/* compose.dev.yaml .github/* README.md CONTRIBUTING.md package-lock.json"
+          exclude: "docs/* scripts/* compose.dev.yaml .github/* README.md CONTRIBUTING.md package-lock.json"

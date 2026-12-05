@@ -16,9 +16,16 @@
     <meta name="theme-color" content="#0B0D10">
     {{!-- IndieWeb rel="me": the GitHub org is a profile the org controls. --}}
     {{#if @custom.github_org_url}}<link rel="me" href="{{@custom.github_org_url}}">{{/if}}
-    {{> "fonts"}}
-    <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
-    <link rel="stylesheet" href="{{asset "css/site.css"}}">
+    {{#is "private"}}
+        {{!-- While the site is private, Ghost redirects theme files to the
+             access code form, so the private page carries its styles and
+             fonts inline (generated; see scripts/private-styles.mjs). --}}
+        {{> "private-styles"}}
+    {{else}}
+        {{> "fonts"}}
+        <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
+        <link rel="stylesheet" href="{{asset "css/site.css"}}">
+    {{/is}}
     {{ghost_head}}
 </head>
 <body class="{{body_class}}{{#if @site.allow_self_signup}}{{#unless @member}} signup-open{{/unless}}{{/if}}">

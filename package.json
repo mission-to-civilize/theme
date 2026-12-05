@@ -104,7 +104,8 @@
     }
   },
   "scripts": {
-    "test": "gscan . --v6",
+    "test": "gscan . --v6 && node scripts/private-styles.mjs --check",
+    "private-styles": "node scripts/private-styles.mjs",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
     "ghost:restart": "docker compose -f compose.dev.yaml restart ghost",
