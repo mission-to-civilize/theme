@@ -9,13 +9,15 @@
     style    "signal" (default; filled orange), "outline", "on-signal"
              (dark button inside an orange section), or "cta": Signal or
              Outline, whichever the cta_style setting chooses.
-    arrow    true adds " →" (hidden from screen readers).
+    arrow    true adds " →" after the label, "back" adds "← " before it
+             (both hidden from screen readers).
     size     "small" for the header's compact button.
     block    true makes it full width.
     current  true adds aria-current="page".
+    rel      Optional rel ("prev", "next").
 
     {{> "button" label="Find your mission" href="#classes" style="outline"}}
 --}}
 {{#if href}}
-<a href="{{href}}" class="button {{#match style "cta"}}{{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}{{else}}{{#if style}}button--{{style}}{{else}}button--signal{{/if}}{{/match}}{{#if size}} button--{{size}}{{/if}}{{#if block}} button--block{{/if}}"{{#if current}} aria-current="page"{{/if}}>{{#if label}}{{label}}{{else}}{{default}}{{/if}}{{#if arrow}}<span class="button__arrow" aria-hidden="true">→</span>{{/if}}</a>
+<a href="{{href}}" class="button {{#match style "cta"}}{{#match @custom.cta_style "Outline"}}button--outline{{else}}button--signal{{/match}}{{else}}{{#if style}}button--{{style}}{{else}}button--signal{{/if}}{{/match}}{{#if size}} button--{{size}}{{/if}}{{#if block}} button--block{{/if}}"{{#if current}} aria-current="page"{{/if}}{{#if rel}} rel="{{rel}}"{{/if}}>{{#match arrow "back"}}<span class="button__arrow" aria-hidden="true">←</span>{{/match}}{{#if label}}{{label}}{{else}}{{default}}{{/if}}{{#if arrow}}{{#match arrow "back"}}{{else}}<span class="button__arrow" aria-hidden="true">→</span>{{/match}}{{/if}}</a>
 {{/if}}

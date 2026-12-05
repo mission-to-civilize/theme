@@ -1,0 +1,12 @@
+{{!--
+    Replaces Ghost's {{pagination}} markup: newer and older links as
+    outline buttons around a mono "Page 2 of 3". Hidden when there is
+    only one page.
+--}}
+{{#if pages}}{{#match pages ">" 1}}
+<nav class="pagination" aria-label="Pages">
+    <div class="pagination__prev">{{~#if prev}}{{> "button" label="Newer posts" href=(page_url prev) style="outline" arrow="back" rel="prev"}}{{/if~}}</div>
+    <p class="label pagination__count">Page {{page}} of {{pages}}</p>
+    <div class="pagination__next">{{~#if next}}{{> "button" label="Older posts" href=(page_url next) style="outline" arrow=true rel="next"}}{{/if~}}</div>
+</nav>
+{{/match}}{{/if}}

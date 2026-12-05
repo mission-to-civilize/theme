@@ -1952,6 +1952,54 @@
       font-size: var(--size-body);
     }
   }
+
+  /* --- Pagination ---------------------------------------------------
+     Phones: the count, then each button full width. From 48em: newer,
+     count and older in one row. */
+  .pagination {
+    display: grid;
+    gap: var(--space-1-5);
+    margin-top: var(--space-4);
+  }
+
+  .pagination__count {
+    order: -1;
+    text-align: center;
+  }
+
+  .pagination__prev:empty,
+  .pagination__next:empty {
+    display: none;
+  }
+
+  .pagination .button {
+    width: 100%;
+  }
+
+  @media (min-width: 48em) {
+    .pagination {
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .pagination__count {
+      order: 0;
+    }
+
+    .pagination__prev:empty,
+    .pagination__next:empty {
+      display: block;
+    }
+
+    .pagination__next {
+      text-align: end;
+    }
+
+    .pagination .button {
+      width: auto;
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
