@@ -14,7 +14,30 @@
  * Here the button is named by its question, reports aria-expanded, and a
  * closed answer is hidden from everyone (CSS, under the "js" class).
  * Without this script every answer simply shows.
+ *
+ * Ghost always writes the question as an h4. So the page outline doesn't
+ * skip levels (toggles often follow an h2), the question takes the level
+ * below the nearest heading before its card.
  */
+
+/**
+ * The heading level a toggle card's question should have: one below the
+ * nearest earlier heading in the content, or 2 if there's none (the page
+ * title is the h1).
+ * @param {Element} card
+ */
+const toggleLevel = (card) => {
+    for (let el = card.previousElementSibling; el; el = el.previousElementSibling) {
+        if (el.classList.contains('kg-toggle-card')) {
+            continue;
+        }
+        const heading = el.matches('h2, h3, h4, h5') ? el : el.querySelector('h2, h3, h4, h5');
+        if (heading) {
+            return Math.min(Number(heading.tagName[1]) + 1, 6);
+        }
+    }
+    return 2;
+};
 
 for (const [i, card] of document.querySelectorAll('.kg-toggle-card').entries()) {
     const button = card.querySelector('.kg-toggle-card-icon');
@@ -25,6 +48,10 @@ for (const [i, card] of document.querySelectorAll('.kg-toggle-card').entries()) 
     }
 
     heading.id ||= `toggle-${i + 1}-title`;
+    const level = toggleLevel(card);
+    if (level !== 4) {
+        heading.setAttribute('aria-level', String(level));
+    }
     content.id ||= `toggle-${i + 1}-content`;
     button.removeAttribute('aria-label');
     button.setAttribute('aria-labelledby', heading.id);
