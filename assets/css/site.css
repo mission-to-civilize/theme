@@ -200,7 +200,8 @@
     height: var(--target-min);
     padding: 0;
     background: transparent;
-    border: var(--hairline-width) solid var(--outline);
+    /* Same border as outline buttons (owner's decision, BRIEF.md 3c). */
+    border: var(--hairline-width) solid var(--input-border);
     color: var(--text);
   }
 
@@ -544,11 +545,12 @@
     color: var(--on-accent);
   }
 
-  /* Border colour is an open judgment call (BRIEF.md 3c): --outline until
-     the owner decides; the alternative is --input-border. One token swap. */
+  /* Border uses --input-border (3.9:1 dark, 4.5:1 light), not the design's
+     fainter --outline (1.84:1 / 2.94:1): owner's decision, 2026-12-04
+     (BRIEF.md 3c), so the button's edge meets WCAG's 3:1 for UI parts. */
   .button--outline,
   .button--outline:hover {
-    border-color: var(--outline);
+    border-color: var(--input-border);
     color: var(--text);
   }
 
