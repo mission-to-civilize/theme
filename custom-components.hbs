@@ -12,6 +12,7 @@
     {{> "button" label="Find your mission" href="#" style="outline"}}
     {{> "button" label="Get involved" href="#" style="cta" size="small" arrow=true}}
     {{> "button" label="Hidden: empty url" href=""}}
+    {{> "button" label="Newer posts" href="#" style="outline" arrow="back"}}
   </div>
   <div class="rule-top" style="margin-block: var(--space-5); padding-top: var(--space-5)">
     {{> "section-heading" label="03 — The crew" title="Every mission needs more than one specialist."}}
@@ -56,6 +57,8 @@
   <div style="max-width: 420px">
     {{> "signup-form" id="sheet-email" note=true}}
   </div>
+  <p class="label" style="margin-block: var(--space-5) var(--space-2)">Post feed (latest three, in the post_feed_style setting's style).</p>
+  {{#get "posts" limit="3" include="tags"}}{{> "post-feed"}}{{/get}}
 </div>
 <section class="band-inverse" style="padding-block: var(--space-6)">
   <div class="container">
