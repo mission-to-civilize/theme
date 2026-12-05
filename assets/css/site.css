@@ -1119,7 +1119,8 @@
 
   .step {
     display: grid;
-    grid-template-columns: var(--target-min) minmax(0, 1fr);
+    /* At least 44px; wider when the label needs it ("Step 1"). */
+    grid-template-columns: minmax(var(--target-min), max-content) minmax(0, 1fr);
     column-gap: var(--space-2-5);
     padding-block: var(--space-3);
     border-bottom: var(--hairline-width) solid var(--hairline);
