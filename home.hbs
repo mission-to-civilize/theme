@@ -1,9 +1,17 @@
 {{!< default}}
-{{!-- Homepage (/). Minimal M0 stub so every setting is wired up; rebuilt section by section in M2. --}}
-<section>
-    <p>Status: ● {{#if @custom.status_text}}{{@custom.status_text}}{{else}}All mission sizes cleared{{/if}}</p>
-    <h1>Put good things into the world.</h1>
-</section>
+{{!--
+    Homepage (/). One partial per section, in page order. The hero's text
+    and image come from the Ghost page with the slug "home" (it isn't
+    linked anywhere); without it, the hero uses the approved copy.
+--}}
+{{#get "pages" filter="slug:home" limit="1"}}
+    {{#foreach pages}}
+        {{> "home/hero" title=title excerpt=custom_excerpt photo=feature_image photo_alt=feature_image_alt}}
+    {{/foreach}}
+{{else}}
+    {{> "home/hero"}}
+{{/get}}
+
 <section id="join">
     {{#if @custom.github_issues_url}}<a href="{{@custom.github_issues_url}}">Browse on GitHub →</a>{{/if}}
     {{#if @custom.governance_url}}<a href="{{@custom.governance_url}}">How governance works</a>{{/if}}

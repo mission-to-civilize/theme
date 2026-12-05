@@ -1,13 +1,16 @@
 {{!--
-    The site's main call to action: cta_label, cta_url and cta_style from
-    the theme settings. An empty label falls back to "Get involved"; an
-    empty URL hides the button.
+    The site's main call to action: cta_label and cta_style from the theme
+    settings. An empty label falls back to "Get involved".
 
+    href     Where it goes. Defaults to the cta_url setting; an empty URL
+             hides the button. The homepage hero passes "#join" (owner's
+             decision: the hero button jumps to the page's own signup).
     size     Passed to the button partial ("small" in the header).
+    block    Passed to the button partial.
     current  true when the visitor is on the page it links to.
 --}}
-{{#if @custom.cta_label}}
-    {{> "button" label=@custom.cta_label href=@custom.cta_url style="cta" size=size current=current arrow=true}}
+{{#if href}}
+    {{> "button" label=@custom.cta_label default="Get involved" href=href style="cta" size=size block=block current=current arrow=true}}
 {{else}}
-    {{> "button" label="Get involved" href=@custom.cta_url style="cta" size=size current=current arrow=true}}
+    {{> "button" label=@custom.cta_label default="Get involved" href=@custom.cta_url style="cta" size=size block=block current=current arrow=true}}
 {{/if}}

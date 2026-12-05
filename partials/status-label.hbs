@@ -1,7 +1,8 @@
 {{!--
     Telemetry status line: "Status: ● All mission sizes cleared".
 
-    text   The status (required).
+    text     The status.
+    default  Text to use when text is empty (for values from settings).
     state  "active" (default, filled dot), "pending" (half dot) or
            "proposed" (hollow dot). The dot's shape carries the state as
            well as its colour; it is decorative, so the words do the work
@@ -9,4 +10,4 @@
 
     {{> "status-label" text="Open to everyone"}}
 --}}
-<span class="status">Status: <span class="status__value"><span class="status__dot status__dot--{{#if state}}{{state}}{{else}}active{{/if}}" aria-hidden="true"></span>{{text}}</span></span>
+<span class="status">Status: <span class="status__value"><span class="status__dot status__dot--{{#if state}}{{state}}{{else}}active{{/if}}" aria-hidden="true"></span>{{#if text}}{{text}}{{else}}{{default}}{{/if}}</span></span>

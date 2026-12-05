@@ -1,0 +1,61 @@
+{{!--
+    Homepage hero. Fixed dark "stage" in both themes (.scheme-dark; owner's
+    decision, BRIEF.md 3c): the astronaut's stepped edges read best on dark.
+
+    Its heading, paragraph and image come from the Ghost page with the slug
+    "home" (home.hbs passes them in). Anything missing falls back to the
+    approved copy and the theme's own image.
+
+    title    The page title → h1.
+    excerpt  The page excerpt → lead paragraph.
+    photo      The page feature image (responsive via img_url). Not "image":
+               gscan reserves that name.
+    photo_alt  The feature image's alt text.
+
+    The status line comes from the status_text setting. The image is the
+    page's LCP element, so it loads eagerly with high priority.
+--}}
+<section class="hero scheme-dark" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+        <div class="hero__telemetry">
+            <span>MTC // Ground control</span>
+            {{> "status-label" text=@custom.status_text default="All mission sizes cleared"}}
+            <span class="hero__destination">Destination: The internet</span>
+        </div>
+
+        <div class="hero__body">
+            <div class="hero__text">
+                <p class="label label--accent hero__eyebrow">// No rocket required</p>
+                <h1 class="hero__title" id="hero-title">{{#if title}}{{title}}{{else}}Put good things into the world.{{/if}}</h1>
+                <p class="hero__lead">{{#if excerpt}}{{excerpt}}{{else}}Mission to Civilize is a home for motivated developers, designers and product managers — and anyone else — who want to use technology to make things that genuinely help people.{{/if}}</p>
+                <div class="button-row hero__actions">
+                    {{> "cta-button" href="#join" block=true}}
+                    {{> "button" label="Find your mission" href="#classes" style="outline" block=true}}
+                </div>
+            </div>
+
+            <figure class="hero__figure">
+                {{#if photo}}
+                <img class="hero__image"
+                     srcset="{{img_url photo size="xs" format="webp"}} 320w,
+                             {{img_url photo size="s" format="webp"}} 640w,
+                             {{img_url photo size="m" format="webp"}} 1000w,
+                             {{img_url photo size="l" format="webp"}} 1400w"
+                     sizes="(min-width: 60em) min(680px, 46vw), 100vw"
+                     src="{{img_url photo size="m" format="webp"}}"
+                     alt="{{photo_alt}}"
+                     width="1000" height="1000"
+                     fetchpriority="high" decoding="async">
+                {{else}}
+                <img class="hero__image"
+                     src="{{asset "images/astronaut-hero.webp"}}"
+                     alt="Astronaut in a white Apollo-era suit with a gold visor, standing in falling snow"
+                     width="1000" height="1000"
+                     fetchpriority="high" decoding="async">
+                {{/if}}
+                <figcaption class="hero__caption">Fig. 01<br>Crew member, ground ops</figcaption>
+                <p class="hero__tag">[ Altitude: 0 m — staying right here ]</p>
+            </figure>
+        </div>
+    </div>
+</section>

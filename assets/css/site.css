@@ -11,7 +11,7 @@
  * (960px), 75em (1200px).
  */
 
-@layer reset, base, layout, components, content, utilities;
+@layer reset, base, layout, components, sections, content, utilities;
 
 /* ------------------------------------------------------------------ */
 @layer reset {
@@ -570,6 +570,24 @@
     width: 100%;
   }
 
+  /* --- Button row: stacked full width on phones, a row from 40em --- */
+  .button-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+  }
+
+  @media (min-width: 40em) {
+    .button-row {
+      flex-flow: row wrap;
+    }
+
+    .button-row .button--block {
+      display: inline-flex;
+      width: auto;
+    }
+  }
+
   /* --- Section heading --------------------------------------------- */
   .section-heading {
     display: flex;
@@ -604,6 +622,169 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: var(--space-3);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+@layer sections {
+  /* --- Homepage hero ------------------------------------------------
+     A fixed dark stage (.scheme-dark): phones put the image first and
+     edge to edge; from 60em text and image sit side by side. */
+  .hero {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .hero__inner {
+    padding-top: var(--space-2-5);
+  }
+
+  .hero__telemetry {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-1-5);
+    padding-bottom: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .hero__destination,
+  .hero__tag {
+    display: none;
+  }
+
+  .hero__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__figure {
+    order: -1;
+    position: relative;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .hero__image {
+    width: 100%;
+  }
+
+  .hero__caption,
+  .hero__tag {
+    font-family: var(--font-mono);
+    font-size: var(--size-micro);
+    line-height: var(--leading-caption);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-label);
+  }
+
+  .hero__caption {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 14%;
+  }
+
+  .hero__text {
+    padding-block: var(--space-3-5) var(--space-4-5);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: var(--space-2);
+    font-size: var(--size-caption);
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: var(--size-hero);
+    font-stretch: 125%;
+    font-weight: var(--weight-display);
+    line-height: var(--leading-display);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .hero__lead {
+    max-width: var(--width-lead);
+    margin-top: var(--space-2-5);
+    font-size: var(--size-intro);
+    line-height: var(--leading-lead);
+    color: var(--text-secondary);
+  }
+
+  .hero__actions {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 60em) {
+    .hero__inner {
+      padding-block: var(--space-5-5) var(--space-5);
+    }
+
+    .hero__telemetry {
+      padding-bottom: var(--space-4);
+      font-size: var(--size-caption);
+    }
+
+    .hero__destination {
+      display: inline;
+    }
+
+    .hero__body {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .hero__text {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 var(--width-lead);
+      min-width: 0;
+      padding: 0;
+    }
+
+    .hero__figure {
+      order: 0;
+      flex: 1 1 var(--hero-figure-basis);
+      min-width: 0;
+      margin: 0;
+    }
+
+    .hero__image {
+      max-width: var(--hero-image-max);
+      margin-left: auto;
+    }
+
+    .hero__caption {
+      left: 0;
+      bottom: 6%;
+    }
+
+    .hero__tag {
+      display: block;
+      position: absolute;
+      top: calc(-1 * var(--space-3));
+      right: 0;
+    }
+
+    .hero__eyebrow {
+      margin-bottom: var(--space-3);
+      font-size: var(--size-label);
+    }
+
+    .hero__lead {
+      margin-top: var(--space-4);
+      font-size: var(--size-lead);
+    }
+
+    .hero__actions {
+      margin-top: var(--space-5);
     }
   }
 }
