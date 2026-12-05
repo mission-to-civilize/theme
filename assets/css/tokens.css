@@ -254,6 +254,7 @@
   --field-border-width: 1px; /* 2px (--rule-heavy) inside the signal band */
   --field-min: 180px;       /* narrowest email field before its button wraps */
   --measure: 68ch;          /* reading column for posts and pages */
+  --measure-wide: 92ch;     /* reading column on "Wide" template pages */
   --width-intro: 420px;     /* section intro paragraphs beside a heading */
   --width-lead: 520px;      /* hero lead paragraph */
   --width-page-lead: 640px; /* /join intro paragraph */

@@ -2113,6 +2113,11 @@
       minmax(0, 1fr) [full-end];
   }
 
+  /* The "Wide" page template: a wider reading column. */
+  .canvas--wide {
+    --canvas-main: min(var(--measure-wide), 100% - 2 * var(--gutter));
+  }
+
   .canvas > * {
     grid-column: main;
   }
@@ -2194,6 +2199,25 @@
     .article-header__excerpt {
       font-size: var(--size-lead);
     }
+  }
+
+  /* --- Page content (page.hbs and the custom page templates) --------
+     Room above when there's no visible title block, and below; none
+     inside a full-width card that opens or closes the page. */
+  .page-content {
+    padding-bottom: var(--section-pad);
+  }
+
+  .visually-hidden + .page-content {
+    padding-top: var(--space-5);
+  }
+
+  .visually-hidden + .page-content:has(> .kg-width-full:first-child) {
+    padding-top: 0;
+  }
+
+  .page-content:has(> .kg-width-full:last-child) {
+    padding-bottom: 0;
   }
 
   /* --- Post footer: author, updated date, tags ------------------------- */
@@ -2389,7 +2413,7 @@
      The reading canvas places each width (see .canvas); wide and full
      images fill their column. Cards get more room than paragraphs.
      Captions use the caption label style (see .label). */
-  .gh-content > .kg-card {
+  .gh-content > * + .kg-card {
     margin-top: var(--space-5);
   }
 

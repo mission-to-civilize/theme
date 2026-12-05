@@ -1,0 +1,9 @@
+{{!< default}}
+{{!--
+    Template "No header": the content only, with no title block, for pages
+    that open with a header card. Picked from the Template menu in a page's
+    settings.
+--}}
+{{#post}}
+    {{> "page-body" no_header=true}}
+{{/post}}

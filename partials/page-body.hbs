@@ -1,0 +1,27 @@
+{{!--
+    A page: the title block (unless it's hidden), then the editor content
+    on the reading canvas. Used by page.hbs and the custom page templates.
+    Use inside {{#post}}.
+
+    width      "wide": a wider reading column, for landing pages built
+               from cards (custom-wide.hbs). Default: the reading measure.
+    no_header  true: never show the title block (custom-no-header.hbs).
+
+    Without a visible title block the page still needs its one h1, so the
+    title is there for screen readers only.
+
+    {{> "page-body" width="wide"}}
+--}}
+<article class="article {{post_class}}">
+    {{#if no_header}}
+        <h1 class="visually-hidden">{{title}}</h1>
+    {{else if @page.show_title_and_feature_image}}
+        {{> "post-header" width=width}}
+    {{else}}
+        <h1 class="visually-hidden">{{title}}</h1>
+    {{/if}}
+
+    <div class="canvas{{#if width}} canvas--{{width}}{{/if}} gh-content page-content">
+        {{content}}
+    </div>
+</article>

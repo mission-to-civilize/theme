@@ -5,9 +5,10 @@
     the image. Use inside {{#post}}. The date links to the post itself:
     the h-entry's permalink (u-url).
 
-    meta  true shows the date line (posts); pages leave it out.
+    meta   true shows the date line (posts); pages leave it out.
+    width  "wide": line up with a wide page's content (see page-body).
 --}}
-<header class="canvas article-header">
+<header class="canvas{{#if width}} canvas--{{width}}{{/if}} article-header">
     {{#if meta}}
     <p class="label label--caption article-header__meta">
         <a class="u-url article-header__date" href="{{url}}"><time class="dt-published" datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time></a><span aria-hidden="true"> // </span><span class="visually-hidden">, </span>{{reading_time}}
