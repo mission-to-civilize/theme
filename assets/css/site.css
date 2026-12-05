@@ -501,7 +501,8 @@
   }
 
   /* --- Mono labels ------------------------------------------------- */
-  .label {
+  .label,
+  .gh-content figcaption {
     font-family: var(--font-mono);
     font-size: var(--size-label);
     line-height: var(--leading-snug);
@@ -514,7 +515,8 @@
     color: var(--accent-text);
   }
 
-  .label--caption {
+  .label--caption,
+  .gh-content figcaption {
     font-size: var(--size-caption);
   }
 
@@ -2056,15 +2058,6 @@
 
 /* ------------------------------------------------------------------ */
 @layer content {
-  /* Editor image widths (styled with the other cards in M4). */
-  .kg-width-wide {
-    width: min(100%, var(--container-max));
-  }
-
-  .kg-width-full {
-    width: 100%;
-  }
-
   /* --- Reading canvas (posts and pages) ------------------------------
      A grid with a reading column (main, about 68 characters), a wide
      column (the container) and full bleed. Children sit in main unless
@@ -2352,6 +2345,34 @@
     .gh-content > h2 {
       font-size: var(--size-card-title);
     }
+  }
+
+  /* --- Editor cards: images and galleries -----------------------------
+     The reading canvas places each width (see .canvas); wide and full
+     images fill their column. Cards get more room than paragraphs.
+     Captions use the caption label style (see .label). */
+  .gh-content > .kg-card {
+    margin-top: var(--space-5);
+  }
+
+  .gh-content > .kg-card + * {
+    margin-top: var(--space-5);
+  }
+
+  .gh-content :is(.kg-width-wide, .kg-width-full) .kg-image {
+    width: 100%;
+  }
+
+  .gh-content figcaption {
+    margin-top: var(--space-1-5);
+  }
+
+  .gh-content figcaption a {
+    text-decoration-color: currentColor;
+  }
+
+  .gh-content .kg-width-full figcaption {
+    padding-inline: var(--gutter);
   }
 }
 
