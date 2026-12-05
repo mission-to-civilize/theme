@@ -32,7 +32,7 @@
 
     {{> "footer"}}
 
-    <script type="module" src="{{asset "js/menu.js"}}"></script>
+    {{#is "private"}}{{else}}<script type="module" src="{{asset "js/menu.js"}}"></script>{{/is}}
     {{#is "post, page"}}<script type="module" src="{{asset "js/editor-cards.js"}}"></script>{{/is}}
     {{ghost_foot}}
 </body>

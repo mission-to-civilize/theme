@@ -11,6 +11,10 @@
     The GitHub org link is rel="me" (a profile the org controls); Discord
     isn't, since an invite isn't a profile.
 
+    On the private page (private.hbs) the secondary navigation is left
+    out: while the site is locked, its links lead back to the access code
+    form. GitHub and Discord are on other sites, so they stay.
+
     The design's placeholder labels [GitHub] and [Discord] are final as
     "GitHub" and "Discord" (owner's decision, 2026-12-05).
 --}}
@@ -25,7 +29,7 @@
         <div class="site-footer__bar">
             <p>© {{date format="YYYY"}} <a class="p-name u-url" href="{{@site.url}}">{{@site.title}}</a></p>
             <nav class="site-footer__nav" aria-label="Footer">
-                {{navigation type="secondary"}}
+                {{#is "private"}}{{else}}{{navigation type="secondary"}}{{/is}}
                 {{!-- Hidden by CSS (:empty) when both settings are empty; the ~
                      marks strip whitespace so the list is truly empty. --}}
                 <ul class="footer-nav" role="list">

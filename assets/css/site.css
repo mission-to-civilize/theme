@@ -441,6 +441,12 @@
     display: none;
   }
 
+  /* No links at all (the private page, with GitHub and Discord unset):
+     no empty "Footer" landmark either. */
+  .site-footer__nav:not(:has(a)) {
+    display: none;
+  }
+
   .footer-nav__link {
     display: inline-flex;
     align-items: center;
