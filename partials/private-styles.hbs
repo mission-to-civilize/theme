@@ -2167,6 +2167,41 @@
   .gh-content pre code {
     font-size: inherit;
   }
+  .gh-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--size-body);
+    line-height: var(--leading-snug);
+  }
+  .gh-content > * + table,
+  .gh-content > table + * {
+    margin-top: var(--space-5);
+  }
+  .gh-content :is(th, td) {
+    padding: var(--space-1-5) var(--space-2) var(--space-1-5) 0;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  .gh-content :is(th, td):last-child {
+    padding-right: 0;
+  }
+  .gh-content th {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-label);
+    vertical-align: bottom;
+  }
+  .gh-content thead th {
+    border-bottom-color: var(--outline);
+  }
+  .gh-content td:first-child {
+    color: var(--text);
+  }
   .gh-content .kg-button-card {
     display: flex;
   }

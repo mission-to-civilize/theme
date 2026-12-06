@@ -57,6 +57,7 @@ Type `/` on an empty line in the editor, or click **+**, to add a card. Every ca
 | A pull quote | **Quote** (type `>` or use the quote button) | Press the quote button twice for the second style: a big statement in wide capitals. |
 | A break between parts | **Divider** card | A thin rule. |
 | Code or a command | **Code** card | Long lines wrap. |
+| A table | **Markdown** card, written as a Markdown table | Column heads in small capitals over hairline rules between rows. The first column is brighter, so put the name of each row there. Keep it to three or four short columns: the table wraps on phones and never scrolls sideways. |
 
 Other cards (video, audio, file, product, embeds) work, with Ghost's own styling.
 

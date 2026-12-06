@@ -2450,6 +2450,56 @@
     font-size: inherit;
   }
 
+  /* --- Tables (from the Markdown card) ----------------------------------
+     Ghost writes a bare <table>, no wrapper or class. An open table:
+     hairline rules between rows, no boxes, column heads in the mono
+     label style. Like code, it wraps rather than scrolls, so it fits a
+     320px screen without its own keyboard stop. break-word, not
+     anywhere: it splits only a word too long for the whole table, so
+     columns are never squeezed narrower than their words. */
+  .gh-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--size-body);
+    line-height: var(--leading-snug);
+  }
+
+  .gh-content > * + table,
+  .gh-content > table + * {
+    margin-top: var(--space-5);
+  }
+
+  .gh-content :is(th, td) {
+    padding: var(--space-1-5) var(--space-2) var(--space-1-5) 0;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  .gh-content :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .gh-content th {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-label);
+    vertical-align: bottom;
+  }
+
+  .gh-content thead th {
+    border-bottom-color: var(--outline);
+  }
+
+  /* The first column usually names the row: give it the stronger text. */
+  .gh-content td:first-child {
+    color: var(--text);
+  }
+
   /* --- Editor cards: button, callout, bookmark --------------------------
      Ghost's own CSS for these three is off (card_assets.exclude in
      package.json), so they're styled here like the rest of the theme.
