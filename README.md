@@ -34,8 +34,7 @@ Edits to `.hbs`, CSS and JS show on the next page load. Restart Ghost after addi
 | `npm run ghost:restart` | Restarts it (new templates, `package.json` changes) |
 | `npm run ghost:logs` | Ghost's logs: look here first when a page doesn't render |
 | `npm run ghost:down` | Stops it. The data stays in the `ghost-content` Docker volume; `docker compose -f compose.dev.yaml down -v` wipes it |
-| `npm test` | Runs gscan, and checks the private page's copy of the styles is current. It must report no errors |
-| `npm run private-styles` | Refreshes that copy. Run it after changing `tokens.css`, `site.css` or `partials/fonts.hbs` (see [Private mode](#private-mode)) |
+| `npm test` | Runs gscan. It must report no errors |
 
 Local Ghost can't send email, so signup forms show Ghost's error message locally. That's expected. Staff login codes by email are turned off locally for the same reason.
 
@@ -79,14 +78,6 @@ The header's orange button isn't a menu item: it comes from the `cta_*` settings
 - **Publication icon** (Settings → Design & branding → Brand): the favicon.
 - **Accent colour** (Settings → Design & branding → Brand): set it to `#FF5A1F` so Portal and emails match. The theme itself doesn't read it.
 - **Members / Portal** must be on for the signup forms to work.
-
-### Private mode
-
-Before launch, the site can be locked: **Settings → General → Make this site private**, with an access code. Every address then shows the theme's private page (`private.hbs`): "Get the briefing", the newsletter signup (members can still sign up while the site is locked), and the access code field. A right code takes the visitor to the page they asked for.
-
-While the site is private, Ghost won't serve the theme's own files (CSS, fonts, scripts) to anyone without the code, so the private page carries all the styles and fonts inline. That copy is `partials/private-styles.hbs`, written by `npm run private-styles` from `tokens.css`, `site.css` and `partials/fonts.hbs`. Don't edit it by hand; `npm test` fails while it's out of date.
-
-Locally, Ghost runs on plain HTTP and Chrome refuses its access cookie, so a right code sends you back to the private page. On HTTPS (staging and live) it works.
 
 ### Theme settings
 
@@ -137,7 +128,6 @@ Choices the site owner made where the guidelines left room. The code comments at
 - Outline buttons and the menu button use the stronger `--input-border` edge (3:1 or better) instead of the design's fainter `--outline`.
 - The mission-scale line is read out as one short text description, worded by the theme and approved.
 - Pages with their title hidden keep the title as a heading for screen readers only, so every page has one main heading.
-- The private page carries its own inline copy of every style and the fonts (about 100 KB compressed), because Ghost won't serve theme files to visitors without the access code. The copy is generated and checked by `npm test`, so it can't drift from the stylesheets.
 - The editor's colour pickers in header, signup and callout cards are overridden by the brand colours (only "Accent" counts), so cards work in light and dark mode and keep their contrast.
 
 **Content and copy**
@@ -149,7 +139,6 @@ Choices the site owner made where the guidelines left room. The code comments at
 **Accepted Lighthouse gaps** (mobile; everything else scores 100)
 - SEO 92 on archives, tags without a description and authors without a bio: Ghost writes no meta description for them.
 - Performance 97 on `/briefings/` while Ghost's sample post "Coming soon" exists: its image loads from `static.ghost.org`. Deleting the post fixes it.
-- SEO 58 on the private page while the site is locked: Ghost blocks search engines from the whole site (`robots.txt` is `Disallow: /`), and the page has no meta description. Blocking search engines is the point of a locked site.
 - Ghost itself loads Portal and search scripts from `cdn.jsdelivr.net`. That's server configuration, not the theme.
 
 ## License

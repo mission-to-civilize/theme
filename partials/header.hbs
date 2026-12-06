@@ -10,9 +10,6 @@
 
     Navigation markup is in partials/navigation.hbs. The button is marked
     current when the page it links to is the one being shown.
-
-    On the private page (private.hbs) only the logo shows: while the site
-    is locked, every menu link would lead back to the access code form.
 --}}
 <header class="site-header">
     <div class="site-header__bar container">
@@ -21,7 +18,6 @@
             <span class="site-header__name">{{@site.title}}</span>
         </a>
 
-        {{#is "private"}}{{else}}
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-menu-toggle>
             {{> "icons/menu" class="menu-toggle__open"}}
             {{> "icons/close" class="menu-toggle__close"}}
@@ -41,6 +37,5 @@
                 {{> "cta-button" size="small"}}
             {{/post}}
         </div>
-        {{/is}}
     </div>
 </header>

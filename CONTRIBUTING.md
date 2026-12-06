@@ -14,12 +14,11 @@ Thanks for helping. Start with the [README](README.md) to get the theme running 
 
 | Path | What's there |
 |---|---|
-| `*.hbs` | Page templates: `home`, `page-join`, `index` (briefings), `post`, `page`, `custom-wide`, `custom-no-header`, `tag`, `author`, `error`, `private` (the locked-site page), and `custom-components` (the component sheet) |
+| `*.hbs` | Page templates: `home`, `page-join`, `index` (briefings), `post`, `page`, `custom-wide`, `custom-no-header`, `tag`, `author`, `error`, and `custom-components` (the component sheet) |
 | `partials/` | Everything used more than once, with its parameters documented at the top. `home/` and `join/` hold those pages' sections |
 | `assets/css/tokens.css` | Every colour, font, size and space, for dark and light |
 | `assets/css/site.css` | All other CSS, in `@layer reset, base, layout, components, sections, content, utilities` |
 | `assets/js/` | Two small ES modules: `menu.js` (the mobile menu) and `editor-cards.js` (accessibility fixes for Ghost's toggle and signup card markup) |
-| `scripts/private-styles.mjs` | Writes `partials/private-styles.hbs`, the private page's inline copy of the styles and fonts. Not part of the theme zip |
 | `assets/fonts/` | Self-hosted variable fonts and their licenses |
 | `docs/CONTENT-GUIDE.md` | The guide for editors. Update it when you change what an editor card or template does |
 | `docs/handoff/` | The original brief and the approved designs and brand book. Don't edit `design/`: those are the references we match |
@@ -32,7 +31,6 @@ Thanks for helping. Start with the [README](README.md) to get the theme running 
 - **Don't repeat markup or styles.** Anything used in more than one place is a partial in `partials/`, with values passed as parameters (`{{> "button" label=... href=...}}`), not a copy with small differences. Shared visual patterns are shared CSS classes, or a selector added to an existing rule.
 - **CSS uses the tokens.** Every colour, font, size and space comes from `tokens.css`. No hex values anywhere else.
 - **Light and dark both work.** The site follows the visitor's system setting, and dark is the default. Components use the **role** tokens (`--bg`, `--text`, `--accent-text`…), never the `--palette-*` ones, so they never need their own colour-scheme rules. Check every change in both modes.
-- **Keep the private page's styles current.** While the site is private, Ghost won't serve theme files to visitors without the access code, so `private.hbs` uses an inline copy of the styles and fonts, `partials/private-styles.hbs`. After changing `tokens.css`, `site.css` or `partials/fonts.hbs`, run `npm run private-styles` and commit the result. Never edit the partial by hand.
 - **Reference assets with `{{asset}}`** (`{{asset "css/site.css"}}`) so Ghost adds cache-busting.
 - **No third-party requests from the theme:** no Google Fonts, CDNs, analytics or embeds. Fonts are self-hosted in `assets/fonts/`.
 - **Never commit local Ghost data or any secret.**
@@ -83,7 +81,7 @@ The target is 100 in all four Lighthouse categories on mobile, on every page typ
 
 Check every page you touched, in local Ghost:
 
-- [ ] `npm test` reports no errors (the only expected warning is about custom fonts). It also fails if you changed the styles without running `npm run private-styles`.
+- [ ] `npm test` reports no errors (the only expected warning is about custom fonts).
 - [ ] `npx @axe-core/cli <url>` reports no issues, in both light and dark mode (switch your system appearance).
 - [ ] `npx lighthouse <url> --view` scores 100 in all four categories on mobile, or the pull request explains why not.
 - [ ] At 320px and 1440px wide, in light and dark: nothing scrolls sideways or gets clipped. Also check 200% zoom.
