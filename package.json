@@ -71,10 +71,10 @@
         "default": "",
         "description": "GitHub organization URL for the footer link. Hidden while empty."
       },
-      "github_issues_url": {
+      "github_contribute_url": {
         "type": "text",
         "default": "",
-        "description": "Link for \"Browse open issues\" / \"Browse on GitHub\". Hidden while empty."
+        "description": "Where to find work on GitHub (the org Projects page). Hidden while empty."
       },
       "github_proposals_url": {
         "type": "text",

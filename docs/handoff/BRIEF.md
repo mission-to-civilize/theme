@@ -133,7 +133,7 @@ Constraints to design around (https://docs.ghost.org/themes/custom-settings):
 | `cta_url` | text | site-wide | `/#join`. Where those buttons go. | Same. |
 | `discord_invite_url` | text | site-wide | Discord button and footer link. Hidden when empty. | Doesn't exist yet; invite links get rotated. |
 | `github_org_url` | text | site-wide | Footer GitHub link. Hidden when empty. | Not final yet. |
-| `github_issues_url` | text | site-wide | "Browse open issues". Hidden when empty. | Not final yet (might be a label search or a project board). |
+| `github_contribute_url` | text | site-wide | "Browse open issues" / "Browse on GitHub". Hidden when empty. | Not final yet. Renamed from `github_issues_url` because GitHub has no org-wide issues page; it points to the org's Projects page for now. |
 | `github_proposals_url` | text | site-wide | "Propose a project". Hidden when empty. | Not final yet (a Discussions category). |
 | `governance_url` | text | site-wide | "How governance works" / "Read the governance doc". Hidden when empty. | Not final yet; may move between repo and site. |
 | `status_text` | text | homepage | "All mission sizes cleared". The hero status line. | Meant to change: it's the "live status" voice of the site (for example, a launch or a call for help). |

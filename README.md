@@ -90,7 +90,7 @@ The header's orange button isn't a menu item: it comes from the `cta_*` settings
 | `cta_style` | select | That button's look: Signal (filled orange) or Outline | Signal |
 | `discord_invite_url` | text | Discord invite: footer link and "Join the Discord" buttons | empty (hidden) |
 | `github_org_url` | text | GitHub organization: footer link and `rel="me"` | empty (hidden) |
-| `github_issues_url` | text | "Browse on GitHub" / "Browse open issues" | empty (hidden) |
+| `github_contribute_url` | text | "Browse on GitHub" / "Browse open issues": where to find work (the org's GitHub Projects page) | empty (hidden) |
 | `github_proposals_url` | text | "Propose a project" (GitHub Discussions) | empty (hidden) |
 | `governance_url` | text | "How governance works" link | empty (hidden) |
 | `post_feed_style` | select | How `/briefings/`, tag and author pages list posts: List (date, title, excerpt) or Cards (a grid with feature images) | List |
